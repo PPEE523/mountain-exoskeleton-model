@@ -1,0 +1,980 @@
+{
+  "description": "Synthetic scenario inputs; NOT measured terrain or validated safety results. Units explicit in field names. Stair length is slope-line distance, continuous equivalent; no actual integer step count asserted.",
+  "source_codes": {
+    "T": "problem statement",
+    "L": "prior literature compilation",
+    "A": "assumption",
+    "C": "derived"
+  },
+  "users": {
+    "T": {
+      "body_mass_kg": 65,
+      "carried_load_kg": 2,
+      "initial_fatigue": 0.1,
+      "task_speed_m_s": 1,
+      "walk_minutes": 30,
+      "rest_minutes": 5
+    },
+    "R": {
+      "body_mass_kg": 75,
+      "carried_load_kg": 18,
+      "initial_fatigue": 0.1,
+      "task_speed_m_s": 1.1,
+      "walk_minutes": 45,
+      "rest_minutes": 3
+    }
+  },
+  "common": {
+    "resting_metabolic_rate_W_kg": 1.2,
+    "g_m_s2": 9.81,
+    "exo_mass_kg": 4.5,
+    "battery_mass_kg": 2.5,
+    "battery_density_Wh_kg": 180,
+    "efficiency": 0.625,
+    "initial_soc": 1,
+    "fatigue_accumulation_per_min": 0.008,
+    "fatigue_recovery_per_min": 0.05,
+    "fatigue_exponent": 1.5,
+    "fatigue_metabolic_feedback": 0.15,
+    "fatigue_limit": 1,
+    "reference_active_power_W_kg": 5,
+    "assist_metabolic_gain": 2,
+    "assist_avg_power_cap_W_kg": 0.4,
+    "assist_peak_torque_cap_Nm": 30,
+    "joint_net_torque_limit_Nm": 120,
+    "idle_power_W": 5,
+    "phase_rmse_fraction": 0.03,
+    "mismatch_loss_coefficient": 1,
+    "terrain_factor": 1,
+    "reserve_soc_Q4": 0.15,
+    "constant_assist_fraction_of_cap": 0.5
+  },
+  "source_notes": {
+    "reference_active_power_W_kg": "A: new normalization assumption, 4–7 sensitivity range; not measured aerobic capacity",
+    "assist_avg_power_cap_W_kg": "L/A: prior literature-informed assumed cap; use actual joint power/torque feasibility",
+    "fatigue_recovery_per_min": "A: uncalibrated",
+    "phase_rmse_fraction": "L/A: literature-informed error; distribution assumed",
+    "joint_net_torque_limit_Nm": "T: competition threshold, not clinical safety standard",
+    "terrain_factor": "L/A: baseline 1; variation 1–1.3",
+    "battery_mass_kg": "T/A: midpoint",
+    "efficiency": "T/A: midpoint"
+  },
+  "protocols": {
+    "controlled": {
+      "speed_m_s": 1,
+      "walk_minutes": 30,
+      "rest_minutes": 5
+    },
+    "task_specific": "use users fields"
+  },
+  "routes": {
+    "S1": {
+      "name": "Gentle sightseeing",
+      "source": "A: synthetic; macro slopes and stair fractions inherited from prior parameter compilation; tread geometry and subsegment order constructed here",
+      "length_m": 3000,
+      "total_ascent_m": 417.10877795006843,
+      "macro_slopes_deg": [
+        5,
+        8,
+        10,
+        12,
+        8,
+        5
+      ],
+      "stair_length_fraction": 0.2,
+      "segments": [
+        {
+          "macro_segment": 1,
+          "terrain": "ramp",
+          "s_start_m": 0,
+          "s_end_m": 500,
+          "length_m": 500,
+          "slope_deg": 5.0,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 0,
+          "elevation_end_m": 43.57787137382908
+        },
+        {
+          "macro_segment": 2,
+          "terrain": "ramp",
+          "s_start_m": 500,
+          "s_end_m": 1000,
+          "length_m": 500,
+          "slope_deg": 8.0,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 43.57787137382908,
+          "elevation_end_m": 113.1644218538618
+        },
+        {
+          "macro_segment": 3,
+          "terrain": "ramp",
+          "s_start_m": 1000,
+          "s_end_m": 1300,
+          "length_m": 300,
+          "slope_deg": 5.615283603558715,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 113.1644218538618,
+          "elevation_end_m": 142.51893357405788
+        },
+        {
+          "macro_segment": 3,
+          "terrain": "stairs",
+          "s_start_m": 1300,
+          "s_end_m": 1500,
+          "length_m": 200,
+          "slope_deg": 16.69924423399362,
+          "step_height_m": 0.12,
+          "step_tread_m": 0.4,
+          "elevation_start_m": 142.51893357405788,
+          "elevation_end_m": 199.98851068732696
+        },
+        {
+          "macro_segment": 4,
+          "terrain": "ramp",
+          "s_start_m": 1500,
+          "s_end_m": 1700,
+          "length_m": 200,
+          "slope_deg": 5.092125184749618,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 199.98851068732696,
+          "elevation_end_m": 217.73999042630302
+        },
+        {
+          "macro_segment": 4,
+          "terrain": "stairs",
+          "s_start_m": 1700,
+          "s_end_m": 2000,
+          "length_m": 300,
+          "slope_deg": 16.69924423399362,
+          "step_height_m": 0.12,
+          "step_tread_m": 0.4,
+          "elevation_start_m": 217.73999042630302,
+          "elevation_end_m": 303.94435609620666
+        },
+        {
+          "macro_segment": 5,
+          "terrain": "ramp",
+          "s_start_m": 2000,
+          "s_end_m": 2400,
+          "length_m": 400,
+          "slope_deg": 5.8618043126947486,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 303.94435609620666,
+          "elevation_end_m": 344.7961180196048
+        },
+        {
+          "macro_segment": 5,
+          "terrain": "stairs",
+          "s_start_m": 2400,
+          "s_end_m": 2500,
+          "length_m": 100,
+          "slope_deg": 16.69924423399362,
+          "step_height_m": 0.12,
+          "step_tread_m": 0.4,
+          "elevation_start_m": 344.7961180196048,
+          "elevation_end_m": 373.5309065762394
+        },
+        {
+          "macro_segment": 6,
+          "terrain": "ramp",
+          "s_start_m": 2500,
+          "s_end_m": 3000,
+          "length_m": 500,
+          "slope_deg": 5.0,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 373.5309065762394,
+          "elevation_end_m": 417.10877795006843
+        }
+      ]
+    },
+    "S2": {
+      "name": "Mixed terrain",
+      "source": "A: synthetic; macro slopes and stair fractions inherited from prior parameter compilation; tread geometry and subsegment order constructed here",
+      "length_m": 3000,
+      "total_ascent_m": 711.7172357717714,
+      "macro_slopes_deg": [
+        5,
+        10,
+        20,
+        8,
+        25,
+        15
+      ],
+      "stair_length_fraction": 0.4,
+      "segments": [
+        {
+          "macro_segment": 1,
+          "terrain": "ramp",
+          "s_start_m": 0,
+          "s_end_m": 500,
+          "length_m": 500,
+          "slope_deg": 5.0,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 0,
+          "elevation_end_m": 43.57787137382908
+        },
+        {
+          "macro_segment": 2,
+          "terrain": "ramp",
+          "s_start_m": 500,
+          "s_end_m": 900,
+          "length_m": 400,
+          "slope_deg": 6.209834240206819,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 43.57787137382908,
+          "elevation_end_m": 86.84586739686618
+        },
+        {
+          "macro_segment": 2,
+          "terrain": "stairs",
+          "s_start_m": 900,
+          "s_end_m": 1000,
+          "length_m": 100,
+          "slope_deg": 25.82099197418928,
+          "step_height_m": 0.15,
+          "step_tread_m": 0.31,
+          "elevation_start_m": 86.84586739686618,
+          "elevation_end_m": 130.40196020729425
+        },
+        {
+          "macro_segment": 3,
+          "terrain": "ramp",
+          "s_start_m": 1000,
+          "s_end_m": 1150,
+          "length_m": 150,
+          "slope_deg": 7.109055535403928,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 130.40196020729425,
+          "elevation_end_m": 148.96570703363037
+        },
+        {
+          "macro_segment": 3,
+          "terrain": "stairs",
+          "s_start_m": 1150,
+          "s_end_m": 1500,
+          "length_m": 350,
+          "slope_deg": 25.82099197418928,
+          "step_height_m": 0.15,
+          "step_tread_m": 0.31,
+          "elevation_start_m": 148.96570703363037,
+          "elevation_end_m": 301.4120318701286
+        },
+        {
+          "macro_segment": 4,
+          "terrain": "ramp",
+          "s_start_m": 1500,
+          "s_end_m": 1940,
+          "length_m": 440,
+          "slope_deg": 5.667573275608078,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 301.4120318701286,
+          "elevation_end_m": 344.8649266639045
+        },
+        {
+          "macro_segment": 4,
+          "terrain": "stairs",
+          "s_start_m": 1940,
+          "s_end_m": 2000,
+          "length_m": 60,
+          "slope_deg": 25.82099197418928,
+          "step_height_m": 0.15,
+          "step_tread_m": 0.31,
+          "elevation_start_m": 344.8649266639045,
+          "elevation_end_m": 370.9985823501613
+        },
+        {
+          "macro_segment": 5,
+          "terrain": "ramp",
+          "s_start_m": 2000,
+          "s_end_m": 2050,
+          "length_m": 50,
+          "slope_deg": 17.826416986795337,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 370.9985823501613,
+          "elevation_end_m": 386.3052955735847
+        },
+        {
+          "macro_segment": 5,
+          "terrain": "stairs",
+          "s_start_m": 2050,
+          "s_end_m": 2500,
+          "length_m": 450,
+          "slope_deg": 25.82099197418928,
+          "step_height_m": 0.15,
+          "step_tread_m": 0.31,
+          "elevation_start_m": 386.3052955735847,
+          "elevation_end_m": 582.307713220511
+        },
+        {
+          "macro_segment": 6,
+          "terrain": "ramp",
+          "s_start_m": 2500,
+          "s_end_m": 2760,
+          "length_m": 260,
+          "slope_deg": 5.490038559973767,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 582.307713220511,
+          "elevation_end_m": 607.182613026744
+        },
+        {
+          "macro_segment": 6,
+          "terrain": "stairs",
+          "s_start_m": 2760,
+          "s_end_m": 3000,
+          "length_m": 240,
+          "slope_deg": 25.82099197418928,
+          "step_height_m": 0.15,
+          "step_tread_m": 0.31,
+          "elevation_start_m": 607.182613026744,
+          "elevation_end_m": 711.7172357717714
+        }
+      ]
+    },
+    "S3": {
+      "name": "Steep rescue",
+      "source": "A: synthetic; macro slopes and stair fractions inherited from prior parameter compilation; tread geometry and subsegment order constructed here",
+      "length_m": 3000,
+      "total_ascent_m": 1144.0479276176286,
+      "macro_slopes_deg": [
+        15,
+        20,
+        25,
+        30,
+        20,
+        25
+      ],
+      "stair_length_fraction": 0.6,
+      "segments": [
+        {
+          "macro_segment": 1,
+          "terrain": "ramp",
+          "s_start_m": 0,
+          "s_end_m": 350,
+          "length_m": 350,
+          "slope_deg": 8.943230872434254,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 0,
+          "elevation_end_m": 54.409522551260395
+        },
+        {
+          "macro_segment": 1,
+          "terrain": "stairs",
+          "s_start_m": 350,
+          "s_end_m": 500,
+          "length_m": 150,
+          "slope_deg": 29.999999999999996,
+          "step_height_m": 0.18,
+          "step_tread_m": 0.3117691453623979,
+          "elevation_start_m": 54.409522551260395,
+          "elevation_end_m": 129.40952255126038
+        },
+        {
+          "macro_segment": 2,
+          "terrain": "ramp",
+          "s_start_m": 500,
+          "s_end_m": 700,
+          "length_m": 200,
+          "slope_deg": 6.030067924811427,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 129.40952255126038,
+          "elevation_end_m": 150.41959421409476
+        },
+        {
+          "macro_segment": 2,
+          "terrain": "stairs",
+          "s_start_m": 700,
+          "s_end_m": 1000,
+          "length_m": 300,
+          "slope_deg": 29.999999999999996,
+          "step_height_m": 0.18,
+          "step_tread_m": 0.3117691453623979,
+          "elevation_start_m": 150.41959421409476,
+          "elevation_end_m": 300.41959421409473
+        },
+        {
+          "macro_segment": 3,
+          "terrain": "ramp",
+          "s_start_m": 1000,
+          "s_end_m": 1100,
+          "length_m": 100,
+          "slope_deg": 6.493546871587218,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 300.41959421409473,
+          "elevation_end_m": 311.7287250844445
+        },
+        {
+          "macro_segment": 3,
+          "terrain": "stairs",
+          "s_start_m": 1100,
+          "s_end_m": 1500,
+          "length_m": 400,
+          "slope_deg": 29.999999999999996,
+          "step_height_m": 0.18,
+          "step_tread_m": 0.3117691453623979,
+          "elevation_start_m": 311.7287250844445,
+          "elevation_end_m": 511.7287250844445
+        },
+        {
+          "macro_segment": 4,
+          "terrain": "stairs",
+          "s_start_m": 1500,
+          "s_end_m": 2000,
+          "length_m": 500,
+          "slope_deg": 29.999999999999996,
+          "step_height_m": 0.18,
+          "step_tread_m": 0.3117691453623979,
+          "elevation_start_m": 511.7287250844445,
+          "elevation_end_m": 761.7287250844445
+        },
+        {
+          "macro_segment": 5,
+          "terrain": "ramp",
+          "s_start_m": 2000,
+          "s_end_m": 2250,
+          "length_m": 250,
+          "slope_deg": 10.605184168840378,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 761.7287250844445,
+          "elevation_end_m": 807.7387967472788
+        },
+        {
+          "macro_segment": 5,
+          "terrain": "stairs",
+          "s_start_m": 2250,
+          "s_end_m": 2500,
+          "length_m": 250,
+          "slope_deg": 29.999999999999996,
+          "step_height_m": 0.18,
+          "step_tread_m": 0.3117691453623979,
+          "elevation_start_m": 807.7387967472788,
+          "elevation_end_m": 932.7387967472788
+        },
+        {
+          "macro_segment": 6,
+          "terrain": "ramp",
+          "s_start_m": 2500,
+          "s_end_m": 2800,
+          "length_m": 300,
+          "slope_deg": 21.779180993391016,
+          "step_height_m": 0,
+          "step_tread_m": null,
+          "elevation_start_m": 932.7387967472788,
+          "elevation_end_m": 1044.0479276176286
+        },
+        {
+          "macro_segment": 6,
+          "terrain": "stairs",
+          "s_start_m": 2800,
+          "s_end_m": 3000,
+          "length_m": 200,
+          "slope_deg": 29.999999999999996,
+          "step_height_m": 0.18,
+          "step_tread_m": 0.3117691453623979,
+          "elevation_start_m": 1044.0479276176286,
+          "elevation_end_m": 1144.0479276176286
+        }
+      ]
+    }
+  },
+  "modes": {
+    "N": "no device; no battery event",
+    "P": "passive device; deliberately disabled assistance; no battery event",
+    "C": "constant u=0.5; P_a <= u*p_cap*M and available positive mechanical demand; no assist during rest",
+    "D": "adaptive controller to be optimized; same physical caps"
+  },
+  "baseline_runs": [
+    {
+      "id": "T-S1-N",
+      "user": "T",
+      "route": "S1",
+      "mode": "N",
+      "protocol": "controlled",
+      "battery_mass_kg": 0,
+      "initial_soc": null
+    },
+    {
+      "id": "T-S1-P",
+      "user": "T",
+      "route": "S1",
+      "mode": "P",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": null
+    },
+    {
+      "id": "T-S1-C",
+      "user": "T",
+      "route": "S1",
+      "mode": "C",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "T-S1-D",
+      "user": "T",
+      "route": "S1",
+      "mode": "D",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "T-S2-N",
+      "user": "T",
+      "route": "S2",
+      "mode": "N",
+      "protocol": "controlled",
+      "battery_mass_kg": 0,
+      "initial_soc": null
+    },
+    {
+      "id": "T-S2-P",
+      "user": "T",
+      "route": "S2",
+      "mode": "P",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": null
+    },
+    {
+      "id": "T-S2-C",
+      "user": "T",
+      "route": "S2",
+      "mode": "C",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "T-S2-D",
+      "user": "T",
+      "route": "S2",
+      "mode": "D",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "T-S3-N",
+      "user": "T",
+      "route": "S3",
+      "mode": "N",
+      "protocol": "controlled",
+      "battery_mass_kg": 0,
+      "initial_soc": null
+    },
+    {
+      "id": "T-S3-P",
+      "user": "T",
+      "route": "S3",
+      "mode": "P",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": null
+    },
+    {
+      "id": "T-S3-C",
+      "user": "T",
+      "route": "S3",
+      "mode": "C",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "T-S3-D",
+      "user": "T",
+      "route": "S3",
+      "mode": "D",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "R-S1-N",
+      "user": "R",
+      "route": "S1",
+      "mode": "N",
+      "protocol": "controlled",
+      "battery_mass_kg": 0,
+      "initial_soc": null
+    },
+    {
+      "id": "R-S1-P",
+      "user": "R",
+      "route": "S1",
+      "mode": "P",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": null
+    },
+    {
+      "id": "R-S1-C",
+      "user": "R",
+      "route": "S1",
+      "mode": "C",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "R-S1-D",
+      "user": "R",
+      "route": "S1",
+      "mode": "D",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "R-S2-N",
+      "user": "R",
+      "route": "S2",
+      "mode": "N",
+      "protocol": "controlled",
+      "battery_mass_kg": 0,
+      "initial_soc": null
+    },
+    {
+      "id": "R-S2-P",
+      "user": "R",
+      "route": "S2",
+      "mode": "P",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": null
+    },
+    {
+      "id": "R-S2-C",
+      "user": "R",
+      "route": "S2",
+      "mode": "C",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "R-S2-D",
+      "user": "R",
+      "route": "S2",
+      "mode": "D",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "R-S3-N",
+      "user": "R",
+      "route": "S3",
+      "mode": "N",
+      "protocol": "controlled",
+      "battery_mass_kg": 0,
+      "initial_soc": null
+    },
+    {
+      "id": "R-S3-P",
+      "user": "R",
+      "route": "S3",
+      "mode": "P",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": null
+    },
+    {
+      "id": "R-S3-C",
+      "user": "R",
+      "route": "S3",
+      "mode": "C",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    },
+    {
+      "id": "R-S3-D",
+      "user": "R",
+      "route": "S3",
+      "mode": "D",
+      "protocol": "controlled",
+      "battery_mass_kg": 2.5,
+      "initial_soc": 1
+    }
+  ],
+  "task_runs": [
+    {
+      "id": "T-S1-TASK",
+      "user": "T",
+      "route": "S1",
+      "protocol": "task_specific",
+      "modes": [
+        "N",
+        "P",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "T-S2-TASK",
+      "user": "T",
+      "route": "S2",
+      "protocol": "task_specific",
+      "modes": [
+        "N",
+        "P",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "R-S2-TASK",
+      "user": "R",
+      "route": "S2",
+      "protocol": "task_specific",
+      "modes": [
+        "N",
+        "P",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "R-S3-TASK",
+      "user": "R",
+      "route": "S3",
+      "protocol": "task_specific",
+      "modes": [
+        "N",
+        "P",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "extended_route": {
+    "repeat_macro_route": 4,
+    "maximum_length_m": 12000,
+    "termination": "first fatigue or depletion event; if neither reached by horizon, right-censored"
+  },
+  "stress_tests": {
+    "B": {
+      "initial_soc": [
+        0.05,
+        0.1,
+        0.2,
+        1
+      ],
+      "battery_mass_kg": [
+        1,
+        2.5,
+        4
+      ],
+      "mode": "C"
+    },
+    "F": {
+      "initial_fatigue": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "reference_active_power_W_kg": [
+        4,
+        5,
+        7
+      ]
+    },
+    "G": {
+      "phase_rmse_fraction": [
+        0.03,
+        0.085,
+        0.15
+      ],
+      "distribution": "assumed zero-mean normal; use wrapped phase error"
+    },
+    "J": {
+      "user": [
+        "T",
+        "R"
+      ],
+      "route": [
+        "S2",
+        "S3"
+      ],
+      "assist_modes": [
+        "P",
+        "C",
+        "D"
+      ],
+      "joint_torque_model": "requires fitted Camargo and load correction; not supplied"
+    },
+    "O": {
+      "route": "S2",
+      "macro_order_sets": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          1
+        ],
+        [
+          1,
+          4,
+          2,
+          6,
+          3,
+          5
+        ]
+      ],
+      "note": "reorder full macro segments; keep ascending direction and equal geometry"
+    }
+  },
+  "sensitivity_ranges": {
+    "efficiency": [
+      0.55,
+      0.7
+    ],
+    "assist_metabolic_gain": [
+      1.5,
+      2.5
+    ],
+    "assist_avg_power_cap_W_kg": [
+      0.2,
+      0.6
+    ],
+    "assist_peak_torque_cap_Nm": [
+      20,
+      40
+    ],
+    "idle_power_W": [
+      2,
+      10
+    ],
+    "fatigue_accumulation_per_min": [
+      0.004,
+      0.012
+    ],
+    "fatigue_recovery_per_min": [
+      0.02,
+      0.1
+    ],
+    "fatigue_exponent": [
+      1,
+      2
+    ],
+    "fatigue_metabolic_feedback": [
+      0,
+      0.3
+    ],
+    "reference_active_power_W_kg": [
+      4,
+      7
+    ],
+    "terrain_factor": [
+      1,
+      1.3
+    ],
+    "mismatch_loss_coefficient": [
+      0.5,
+      2
+    ],
+    "speed_m_s": [
+      0.8,
+      1.4
+    ]
+  },
+  "operations": {
+    "daily_request_scenarios": [
+      50,
+      200,
+      700
+    ],
+    "days_per_year_example": [
+      100,
+      180,
+      20
+    ],
+    "open_hours": 10,
+    "rental_hours": 3,
+    "price_CNY": 80,
+    "tourist_purchase_CNY": 8000,
+    "rescue_purchase_CNY": 20000,
+    "life_years": 3,
+    "annual_maintenance_fraction": 0.08,
+    "charging_efficiency": 0.9,
+    "grid_price_CNY_kWh": 0.8,
+    "availability": 0.95,
+    "charging_power_W": 65,
+    "charging_power_note": "A: illustrative effective grid input; not actual 2.5kg pack charging specification; compute time from energy used",
+    "partner_revenue_share": 0.2,
+    "fleet_candidates": [
+      25,
+      50,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "demand_note": "50 and 200 assumed; 700 stress scenario informed by prior reported peak fulfilled rentals, not measured latent demand; day mix assumed"
+  },
+  "dynamic_seed_controller": {
+    "formula": "u = clip(0.10 + 0.40*(slope_deg-5)/25 + 0.30*F + 0.20*SOC, 0, 1)",
+    "coefficients": [
+      0.1,
+      0.4,
+      0.3,
+      0.2
+    ],
+    "note": "A: illustrative initial comparison, not optimized; rest u=0; enforce actual mechanical power and torque limits; Q4 reserve constraint separate"
+  },
+  "simulation_conventions": {
+    "time_unit": "minute",
+    "distance_definition": "slope-line distance, including stairs approximated as continuous incline",
+    "rest_power": "active device idle power 5 W while on; no mechanical assistance",
+    "reference_active_power": "5 W/kg times body mass; active above rest",
+    "Q2_stopping": "min of route endpoint, fatigue >=1, and battery <=0 for powered modes; endpoint is completion not a physiological limit",
+    "Q3_depletion_counterfactual": "after depletion, if fatigue below limit, set assist to zero and retain device mass, compare at same state with no-device condition; do not interpret as advice to continue hiking",
+    "Q4_stopping": "same physical constraints plus reserve >=15% of full pack energy for eligible plans",
+    "outputs": [
+      "completion",
+      "stop_reason",
+      "elapsed_min",
+      "distance_m",
+      "ascent_m",
+      "fatigue",
+      "remaining_Wh",
+      "human_metabolic_energy_Wh",
+      "device_electric_energy_Wh",
+      "peak_joint_net_torque_Nm",
+      "mismatch_energy_Wh"
+    ]
+  }
+}
