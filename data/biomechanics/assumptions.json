@@ -1,0 +1,34 @@
+{
+  "reference_population": "Unassisted healthy adults in the Camargo source; not measured tourists or rescuers",
+  "coordinates_positive": {"hip": "flexion", "knee": "flexion", "ankle": "dorsiflexion"},
+  "raw_to_output_sign": {"hip": 1, "knee": -1, "ankle": 1},
+  "phase_samples": 101,
+  "minimum_terrain_purity": 0.9,
+  "minimum_observed_kinetics_fraction": 0.95,
+  "maximum_missing_run_s": 0.03,
+  "allowed_stride_duration_s": [0.4, 3.0],
+  "missing_value_policy": "Keep missing phase samples as NaN; interpolate only inside contiguous observed runs",
+  "moment_review_flag_Nm_kg": 5,
+  "moment_review_flag_note": "Diagnostic only; not a clinical limit and not an automatic exclusion",
+  "power_identity_relative_rmse_warning": 0.5,
+  "power_warning_note": "Diagnostic only; numerical derivative can differ from the original processing. Retain original and reconstructed powers separately",
+  "aggregation": "Average strides and sides within participant, then equal-weight participant means",
+  "load_correction": {
+    "formula": "tau_loaded(phi) = q_reference(phi) * (body_mass_kg + alpha * extra_load_kg)",
+    "alpha_baseline": 1.0,
+    "alpha_sensitivity_range": [0.5, 1.5],
+    "range_interpretation": "Exploratory assumed range, not an estimated confidence interval or literature-calibrated coefficient",
+    "literature": ["10.1242/jeb.091587", "10.1016/j.gaitpost.2025.04.007"],
+    "evidence_scope": "Literature supports load-dependent demands; it does not establish a common coefficient for all joints, grades or phases",
+    "device_mass_note": "Lumping device mass with backpack load is an additional approximation; limb-mounted mass can have different effects",
+    "validation_status": "Not validated on loaded trials"
+  },
+  "terrain_extrapolation": "Rejected by the reference API; route coverage CSV identifies unsupported conditions",
+  "boundary_approximation_tolerance": {
+    "ramp_deg": 0.25,
+    "stair_height_m": 0.003,
+    "interpretation": "Optional nearest-boundary approximation for small geometry differences; assumed tolerances, not measurement error estimates"
+  },
+  "assistance": "Not inferred from total mean power; requires an explicit joint and phase allocation model",
+  "threshold_120_Nm": "Competition problem threshold; not fitted from this dataset"
+}

@@ -1,0 +1,9 @@
+{
+  "tag": "biomechanics-data-v1",
+  "archive": "biomechanics-data-v1.tar.gz",
+  "bytes": 519638159,
+  "sha256": "bf758e9c8ada95f97b1dbbb290f318225f7564584c6c4a31078e444071251278",
+  "checksum": "biomechanics-data-v1.sha256",
+  "file_count": 22,
+  "release_url": "https://github.com/PPEE523/mountain-exoskeleton-model/releases/tag/biomechanics-data-v1"
+}

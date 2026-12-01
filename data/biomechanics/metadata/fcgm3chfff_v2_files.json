@@ -1,0 +1,70 @@
+[
+  {
+    "filename": "README.txt",
+    "id": "87d1e6e3-0f8e-4a59-b0a7-a22cc5cc2de4",
+    "content_details": {
+      "id": "0630aa4f-1f7e-41db-8686-3a52cdc1f2dd",
+      "sha256_hash": "832677212a483b32b9f96d1b9e6c3b2cdecc510d6947609b3d6657fae7bbf24f",
+      "content_type": "text/plain",
+      "size": 4970,
+      "created_date": "2021-02-25T21:41:12.626Z",
+      "download_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/87d1e6e3-0f8e-4a59-b0a7-a22cc5cc2de4/file_downloaded",
+      "view_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/87d1e6e3-0f8e-4a59-b0a7-a22cc5cc2de4/file_viewed",
+      "download_expiry_time": "2126-12-01T06:47:36.346566922Z"
+    },
+    "size": 4970,
+    "last_modified_date": "2021-02-25T21:41:12.626Z",
+    "status": "COMPLETED"
+  },
+  {
+    "filename": "scripts.zip",
+    "id": "ff0bc55f-57cd-469e-8ae3-6736628d9731",
+    "content_details": {
+      "id": "f2127caa-226f-4b1a-8e40-fd99d3501a90",
+      "sha256_hash": "584109861ab5db8781ea8611f54c737b25c042d9990a47533c38526a3d591730",
+      "content_type": "application/x-zip-compressed",
+      "size": 213893531,
+      "created_date": "2021-10-17T17:30:37.032Z",
+      "download_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/ff0bc55f-57cd-469e-8ae3-6736628d9731/file_downloaded",
+      "view_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/ff0bc55f-57cd-469e-8ae3-6736628d9731/file_viewed",
+      "download_expiry_time": "2126-12-01T06:47:36.346572212Z"
+    },
+    "size": 213893531,
+    "last_modified_date": "2021-10-17T17:30:37.032Z",
+    "status": "COMPLETED"
+  },
+  {
+    "filename": "SubjectInfo.mat",
+    "id": "d0f204d7-903c-4064-aff6-7080b2b5acb8",
+    "content_details": {
+      "id": "9c2d3475-5abc-4e05-af7c-a3c78140bbc9",
+      "sha256_hash": "bc990b2c182e0cfc7b405b99fb429026585c224ce6d1ff5249734ec89cb2ce08",
+      "content_type": "application/octet-stream",
+      "size": 1281,
+      "created_date": "2021-02-25T21:42:30.257Z",
+      "download_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/d0f204d7-903c-4064-aff6-7080b2b5acb8/file_downloaded",
+      "view_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/d0f204d7-903c-4064-aff6-7080b2b5acb8/file_viewed",
+      "download_expiry_time": "2126-12-01T06:47:36.346575662Z"
+    },
+    "size": 1281,
+    "last_modified_date": "2021-02-25T21:42:30.257Z",
+    "status": "COMPLETED"
+  },
+  {
+    "filename": "Subjects_Part1_AB06-AB14.zip",
+    "id": "9c30f2e4-2d39-4d95-b691-1163c927455e",
+    "content_details": {
+      "id": "fcc0b17d-239e-47e9-abd2-5855d3232704",
+      "sha256_hash": "9d0ddd17a8100fbd0bde04642e76ab1203faec759f877a7dea4c3c24f34fe603",
+      "content_type": "application/x-zip-compressed",
+      "size": 10076406262,
+      "created_date": "2021-10-17T21:04:35.049Z",
+      "download_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/9c30f2e4-2d39-4d95-b691-1163c927455e/file_downloaded",
+      "view_url": "https://data.mendeley.com/public-files/datasets/fcgm3chfff/files/9c30f2e4-2d39-4d95-b691-1163c927455e/file_viewed",
+      "download_expiry_time": "2126-12-01T06:47:36.346579052Z"
+    },
+    "size": 10076406262,
+    "last_modified_date": "2021-10-17T21:04:35.049Z",
+    "status": "COMPLETED"
+  }
+]

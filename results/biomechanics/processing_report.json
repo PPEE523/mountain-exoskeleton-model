@@ -1,0 +1,51 @@
+{
+  "trials_found": 2467,
+  "trial_errors": 0,
+  "subjects_processed": [
+    "AB06",
+    "AB07",
+    "AB08",
+    "AB09",
+    "AB10",
+    "AB11",
+    "AB12",
+    "AB13",
+    "AB14",
+    "AB15",
+    "AB16",
+    "AB17",
+    "AB18",
+    "AB19",
+    "AB20",
+    "AB21",
+    "AB23",
+    "AB24",
+    "AB25",
+    "AB27",
+    "AB28",
+    "AB30"
+  ],
+  "joint_stride_records": 273489,
+  "accepted_joint_strides": 125580,
+  "accepted_unique_strides": 41860,
+  "accepted_by_activity": {
+    "rampascent": 4083,
+    "rampdescent": 3228,
+    "stairascent": 2499,
+    "stairdescent": 2709,
+    "treadmill": 113061
+  },
+  "rejection_reasons": {
+    "transition_or_idle": 103215,
+    "incomplete_kinetics": 93288,
+    "duration_outside_0.4_3_s": 1524,
+    "speed_transition_or_stopped": 10350
+  },
+  "power_identity_warnings_accepted": 835,
+  "moment_review_flags_accepted": 0,
+  "phases_per_stride": 101,
+  "moment_units_raw": "Nm; original STRIDES.m divides id by subjectMass",
+  "condition_stair_height_raw_units": "inches; converted with factor 0.0254",
+  "output_positive_direction": "hip flexion, knee flexion, ankle dorsiflexion; knee angle and moment negated together",
+  "aggregation": "within subject first; equal weight to subjects at each phase; SD is descriptive, not CI"
+}

@@ -1,0 +1,32 @@
+route,segment,terrain,requested_value,unit,support_status,lower_condition,upper_condition,practical_mapping,additional_limit
+S1,1,ramp,5.0,deg,below_measured_range,5.2,5.2,optional_nearest_boundary_approximation,unloaded source; slope and speed not jointly controlled
+S1,2,ramp,8.0,deg,interpolation_supported,7.795,9.207,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S1,3,ramp,5.615283603558715,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S1,4,stairs,0.12,m,interpolation_supported,0.1016,0.127,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S1,5,ramp,5.092125184749618,deg,below_measured_range,5.2,5.2,optional_nearest_boundary_approximation,unloaded source; slope and speed not jointly controlled
+S1,6,stairs,0.12,m,interpolation_supported,0.1016,0.127,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S1,7,ramp,5.8618043126947486,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S1,8,stairs,0.12,m,interpolation_supported,0.1016,0.127,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S1,9,ramp,5.0,deg,below_measured_range,5.2,5.2,optional_nearest_boundary_approximation,unloaded source; slope and speed not jointly controlled
+S2,1,ramp,5.0,deg,below_measured_range,5.2,5.2,optional_nearest_boundary_approximation,unloaded source; slope and speed not jointly controlled
+S2,2,ramp,6.209834240206819,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S2,3,stairs,0.15,m,interpolation_supported,0.127,0.15239999999999998,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S2,4,ramp,7.109055535403928,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S2,5,stairs,0.15,m,interpolation_supported,0.127,0.15239999999999998,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S2,6,ramp,5.667573275608078,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S2,7,stairs,0.15,m,interpolation_supported,0.127,0.15239999999999998,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S2,8,ramp,17.826416986795337,deg,interpolation_supported,12.416,18.0,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S2,9,stairs,0.15,m,interpolation_supported,0.127,0.15239999999999998,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S2,10,ramp,5.490038559973767,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S2,11,stairs,0.15,m,interpolation_supported,0.127,0.15239999999999998,interpolation_supported,"height matching only; tread, slope and speed not independently matched"
+S3,1,ramp,8.943230872434254,deg,interpolation_supported,7.795,9.207,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S3,2,stairs,0.18,m,above_measured_range,0.17779999999999999,0.17779999999999999,optional_nearest_boundary_approximation,"height matching only; tread, slope and speed not independently matched"
+S3,3,ramp,6.030067924811427,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S3,4,stairs,0.18,m,above_measured_range,0.17779999999999999,0.17779999999999999,optional_nearest_boundary_approximation,"height matching only; tread, slope and speed not independently matched"
+S3,5,ramp,6.493546871587218,deg,interpolation_supported,5.2,7.795,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S3,6,stairs,0.18,m,above_measured_range,0.17779999999999999,0.17779999999999999,optional_nearest_boundary_approximation,"height matching only; tread, slope and speed not independently matched"
+S3,7,stairs,0.18,m,above_measured_range,0.17779999999999999,0.17779999999999999,optional_nearest_boundary_approximation,"height matching only; tread, slope and speed not independently matched"
+S3,8,ramp,10.605184168840378,deg,interpolation_supported,9.207,10.989,interpolation_supported,unloaded source; slope and speed not jointly controlled
+S3,9,stairs,0.18,m,above_measured_range,0.17779999999999999,0.17779999999999999,optional_nearest_boundary_approximation,"height matching only; tread, slope and speed not independently matched"
+S3,10,ramp,21.779180993391016,deg,above_measured_range,18.0,18.0,above_measured_range,unloaded source; slope and speed not jointly controlled
+S3,11,stairs,0.18,m,above_measured_range,0.17779999999999999,0.17779999999999999,optional_nearest_boundary_approximation,"height matching only; tread, slope and speed not independently matched"
