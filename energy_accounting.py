@@ -80,3 +80,17 @@ def metabolic_power(resting_W, task_increment_W, fatigue_fraction,
     phase_cost = phase_penalty_gain * (2.0 * 3.141592653589793 * phase_error)**2 * assist_positive_W
     return max(resting_W, resting_W + fatigue_increment
                - assistance_benefit + absorption_cost + phase_cost)
+
+
+def battery_power_from_components(positive_mechanical_W, negative_mechanical_W,
+                                  motor_efficiency, regen_efficiency=0.0,
+                                  auxiliary_power_W=0.0):
+    """Battery power from separately integrated positive/negative magnitudes."""
+    if positive_mechanical_W < 0 or negative_mechanical_W < 0:
+        raise ValueError("mechanical work-rate magnitudes must be nonnegative")
+    if not 0 < motor_efficiency <= 1 or not 0 <= regen_efficiency <= 1:
+        raise ValueError("invalid conversion efficiency")
+    if auxiliary_power_W < 0:
+        raise ValueError("auxiliary_power_W must be nonnegative")
+    return (positive_mechanical_W / motor_efficiency
+            - regen_efficiency * negative_mechanical_W + auxiliary_power_W)
