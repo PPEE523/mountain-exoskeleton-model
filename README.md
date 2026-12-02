@@ -42,7 +42,7 @@ python -m venv .venv
 
 `--check` 重新计算并与已提交的七张 CSV 表逐项比较，浮点数输出到小数点后六位。省略该参数会重新生成结果文件。只运行 `python model.py` 可打印附录中的基准工况和电池选择结果。
 
-## 数据与结果
+## 统一能量理论（新增）\n\n机械功率、正负功、电池能量和人体代谢收益的统一定义见 [THEORY_ENERGY_MODEL.md](THEORY_ENERGY_MODEL.md)，对应的可复用计算函数见 [energy_accounting.py](energy_accounting.py)。耦合仿真已使用分离的正功/负功电池侧功率核算；默认不计再生回收（regen efficiency = 0），相位误差代谢惩罚与负功代谢成本作为显式、待标定参数。新增单元测试位于 `tests/test_energy_accounting.py`。\n\n## 数据与结果
 
 | 论文内容 | 文件 | 输出 |
 |---|---|---|
