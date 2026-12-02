@@ -4,7 +4,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from model import config,common
 from gait_coupling import GaitReference,assist_basis,power_coefficients,amplitude,safe_interval
-from energy_accounting import electrical_power
+from energy_accounting import battery_power_from_components
 
 def simulate_coupled(ref,user,route,mode="D",mass=2.5,soc=1.,gain=1.,
                      phase=0.,alpha=1.,layout="hip",reserve=0.,safe=False,
@@ -72,14 +72,15 @@ def simulate_coupled(ref,user,route,mode="D",mass=2.5,soc=1.,gain=1.,
             def rates(t,z):
                 if resting: return [-common["fatigue_recovery_per_min"]*z[0],-idle/60 if active else 0,rest/60,0,0,0]
                 A=command(z); plus=A*pos; minus=A*neg
-                phase_penalty=common.get("phase_mismatch_penalty_coefficient",1.0)*(2*np.pi*phase)**2*plus
+                phase_error=(phase+0.5)%1.0-0.5
+                phase_penalty=common["phase_mismatch_penalty_coefficient"]*(2*np.pi*phase_error)**2*plus
                 human=max(rest,rest+(1+common["fatigue_metabolic_feedback"]*z[0])*activity-common["assist_metabolic_gain"]*plus+common.get("negative_work_metabolic_cost",0.0)*minus+phase_penalty)
                 over=float(np.mean(np.any(abs(demand-A*basis)>lim+1e-9,axis=0))) if known else 0.
                 return [common["fatigue_accumulation_per_min"]*((human-rest)/(M*reference_power))**common["fatigue_exponent"],
-                        -electrical_power(A*pos,eta,regen_efficiency,idle)/60 if active else 0,human/60,plus/60,minus/60,over]
+                        -battery_power_from_components(plus,minus,eta,regen_efficiency,idle)/60 if active else 0,human/60,plus/60,minus/60,over]
             sol=solve_ivp(rates,(0,duration),y,events=events,rtol=rtol,atol=rtol*.01,max_step=1.)
             if not sol.success: raise RuntimeError(sol.message)
-            dt=sol.t[-1]; y=sol.y[:,-1]; elapsed+=dt
+            dt=sol.t[-1]; y=sol.y[:,-1]; y[1]=min(cap,max(0.,y[1])); elapsed+=dt
             if resting: walked=0.
             else:
                 ds=60*v*dt;distance+=ds;ascent+=ds*sin(angle);remaining-=dt;walked+=dt
