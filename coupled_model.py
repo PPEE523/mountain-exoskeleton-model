@@ -4,12 +4,13 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from model import config,common
 from gait_coupling import GaitReference,assist_basis,power_coefficients,amplitude,safe_interval
+from energy_accounting import electrical_power
 
 def simulate_coupled(ref,user,route,mode="D",mass=2.5,soc=1.,gain=1.,
                      phase=0.,alpha=1.,layout="hip",reserve=0.,safe=False,
                      stair_cost=0.,reference_power=5.,repeats=1,rtol=1e-7,
-                     controller=None):
-    if mode not in "NPCD" or not 0<=reserve<=soc<=1 or mass<=0 or reference_power<=0:
+                     controller=None,regen_efficiency=0.):
+    if mode not in "NPCD" or not 0<=reserve<=soc<=1 or mass<=0 or reference_power<=0 or not 0<=regen_efficiency<=1:
         raise ValueError("invalid scenario")
     p=config["users"][user]; M=p["body_mass_kg"]; L=p["carried_load_kg"]
     active=mode in "CD"
@@ -23,7 +24,7 @@ def simulate_coupled(ref,user,route,mode="D",mass=2.5,soc=1.,gain=1.,
     def result(event):
         return dict(event=event,distance=distance,ascent=ascent,minutes=elapsed,
                     fatigue=float(y[0]),remaining_Wh=float(y[1]),human_Wh=float(y[2]),
-                    used_Wh=float(initial-y[1]),positive_Wh=float(y[3]),negative_Wh=float(y[4]),
+                    used_Wh=float(initial-y[1]),positive_Wh=float(y[3]),negative_Wh=float(y[4]),net_mechanical_Wh=float(y[3]-y[4]),
                     overload_minutes=float(y[5]),peak_Nm=peak if covered else float("nan"),
                     coverage=covered/distance if distance else 0.)
     if active and soc<=reserve: return result("reserve" if reserve else "depletion")
@@ -71,10 +72,11 @@ def simulate_coupled(ref,user,route,mode="D",mass=2.5,soc=1.,gain=1.,
             def rates(t,z):
                 if resting: return [-common["fatigue_recovery_per_min"]*z[0],-idle/60 if active else 0,rest/60,0,0,0]
                 A=command(z); plus=A*pos; minus=A*neg
-                human=max(rest,rest+(1+common["fatigue_metabolic_feedback"]*z[0])*activity-common["assist_metabolic_gain"]*plus+common["mismatch_loss_coefficient"]*minus)
+                phase_penalty=common.get("phase_mismatch_penalty_coefficient",1.0)*(2*np.pi*phase)**2*plus
+                human=max(rest,rest+(1+common["fatigue_metabolic_feedback"]*z[0])*activity-common["assist_metabolic_gain"]*plus+common.get("negative_work_metabolic_cost",0.0)*minus+phase_penalty)
                 over=float(np.mean(np.any(abs(demand-A*basis)>lim+1e-9,axis=0))) if known else 0.
                 return [common["fatigue_accumulation_per_min"]*((human-rest)/(M*reference_power))**common["fatigue_exponent"],
-                        -(plus/eta+idle)/60 if active else 0,human/60,plus/60,minus/60,over]
+                        -electrical_power(A*pos,eta,regen_efficiency,idle)/60 if active else 0,human/60,plus/60,minus/60,over]
             sol=solve_ivp(rates,(0,duration),y,events=events,rtol=rtol,atol=rtol*.01,max_step=1.)
             if not sol.success: raise RuntimeError(sol.message)
             dt=sol.t[-1]; y=sol.y[:,-1]; elapsed+=dt
