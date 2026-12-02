@@ -23,7 +23,7 @@ def simulate_coupled(ref,user,route,mode="D",mass=2.5,soc=1.,gain=1.,
     distance=ascent=elapsed=walked=covered=0.; peak=0.
     def result(event):
         return dict(event=event,distance=distance,ascent=ascent,minutes=elapsed,
-                    fatigue=float(y[0]),remaining_Wh=float(y[1]),human_Wh=float(y[2]),
+                    fatigue=float(y[0]),remaining_Wh=float(y[1]),human_Wh=float(y[2]),\n                    human_net_Wh=float(y[2]-common["resting_metabolic_rate_W_kg"]*M*elapsed/60),
                     used_Wh=float(initial-y[1]),positive_Wh=float(y[3]),negative_Wh=float(y[4]),net_mechanical_Wh=float(y[3]-y[4]),
                     overload_minutes=float(y[5]),peak_Nm=peak if covered else float("nan"),
                     coverage=covered/distance if distance else 0.)
