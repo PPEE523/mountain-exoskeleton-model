@@ -15,7 +15,7 @@ def main():
             out=simulate_coupled(ref,u,r,mode,mass=m,soc=z,gain=gain,layout=layout,reserve=.15,safe=True)
             row=dict(user=u,route=r,soc=z,layout=layout,mass=m,mode=mode,gain=gain,**out)
             rows.append(row);candidates.append(row)
-        def feasible(x): return x["event"]=="arrival" and x["coverage"]>=1-1e-8 and x["peak_Nm"]<=120+1e-7
+        def feasible(x): return "arrival" in x["event"].split("+") and x["coverage"]>=1-1e-8 and x["peak_Nm"]<=120+1e-7
         def key(x):return (x["human_Wh"],x["mass"],x["used_Wh"])
         fixed=[x for x in candidates if x["mode"]=="C" and x["gain"]==1 and feasible(x)]
         pack=min(fixed,key=key)["mass"] if fixed else None

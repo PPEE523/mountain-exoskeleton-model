@@ -26,6 +26,7 @@ class GaitReference:
         a="stairascent" if terrain=="stairs" else "rampascent"
         x=height if terrain=="stairs" else slope
         xs=sorted(v for act,v,j in self.data if act==a and j=="hip")
+        if not xs: return None,"unsupported"
         y=float(np.clip(x,xs[0],xs[-1]))
         gap=abs(x-y)
         status="interpolation" if gap<1e-9 else (
@@ -33,6 +34,8 @@ class GaitReference:
         if status=="unsupported": return None,status
         lo=max(v for v in xs if v<=y); hi=min(v for v in xs if v>=y)
         w=(y-lo)/(hi-lo) if hi!=lo else 0
+        if any((a,k,j) not in self.data for k in (lo,hi) for j in JOINTS):
+            return None,"missing_phase"
         v=np.stack([(1-w)*self.data[a,lo,j]+w*self.data[a,hi,j] for j in JOINTS])
         if not np.isfinite(v).all(): return None,"missing_phase"
         return v[:,:,:100],status
