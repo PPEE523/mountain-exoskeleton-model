@@ -39,7 +39,7 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                      controller=None, *, phase_error=0., task_pace=False,
                      drive=Drive(), budget=False, control_minutes=1.,
                      negative_cap_W=np.inf, fatigue_cap=1., actuator_torque_caps=None,
-                     carried_load_kg=None, initial_fatigue=None):
+                     carried_load_kg=None, initial_fatigue=None, record=False):
     """Angles in degrees, phase offsets in cycles, time in min, energy in Wh."""
     if (mode not in ("N", "P", "C", "D") or not 0 <= reserve <= 1 or not 0 <= soc <= 1
             or not 0 < fatigue_cap <= common["fatigue_limit"]
@@ -129,13 +129,14 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
     peak_proposal = peak_infeasible = 0.
     dead_increment = None
     stop_segment = None
+    trajectory = []
 
     def metabolic(base, fatigue, plus, minus):
         return max(rest, rest + (1+common["fatigue_metabolic_feedback"]*fatigue)*base
                    - beta*plus + penalty*minus)
 
     def result(event):
-        return dict(event=event, trip_mode=mode,
+        output = dict(event=event, trip_mode=mode,
                     task_identity=(user, route, task_pace, repeats, stair_cost, reference_power,
                                    payload, fatigue_start),
                     distance=distance, ascent=ascent, minutes=elapsed,
@@ -151,6 +152,9 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                     coverage=covered/distance if distance else 0.,
                     boundary_m=boundary, stop_segment=stop_segment,
                     depletion_penalty=dead_increment)
+        if record:
+            output["trajectory"] = trajectory
+        return output
 
     def depletion_loss(seg, state):
         fatigue = state[0]
@@ -314,6 +318,24 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                                 rtol=rtol, atol=rtol*.01, max_step=1.)
                 if not sol.success:
                     raise RuntimeError(sol.message)
+                if record:
+                    for local_time, state in zip(sol.t, sol.y.T):
+                        derivatives = rates(local_time, state, full)
+                        amp = (held if held is not None else command(state))[0] if not resting else 0.
+                        advance = 0. if resting else 60*v*(dt+local_time)
+                        net_peak = (float(np.max(abs(demand-amp*basis)))
+                                    if profile is not None and not resting else float("nan"))
+                        trajectory.append(dict(
+                            minutes=elapsed+dt+float(local_time), segment=index,
+                            resting=resting, distance=distance+advance,
+                            ascent=ascent+advance*sin(radians(slope)),
+                            fatigue=float(state[0]), remaining_Wh=float(state[1]),
+                            human_Wh=float(state[2]), positive_Wh=float(state[3]),
+                            negative_Wh=float(state[4]), human_W=60*float(derivatives[2]),
+                            battery_W=-60*float(derivatives[1]),
+                            positive_W=60*float(derivatives[3]),
+                            negative_W=60*float(derivatives[4]), amplitude_Nm=float(amp),
+                            peak_Nm=net_peak, reference_status=status))
                 dt += sol.t[-1]
                 y = sol.y[:, -1]
                 minimum_energy = min(minimum_energy, float(np.min(sol.y[1])))

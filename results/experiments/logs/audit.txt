@@ -1,0 +1,1 @@
+Audit passed: 72,000 sample runs, 12 main figures, all energy/interval/safety invariants

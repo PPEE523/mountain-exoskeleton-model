@@ -1,0 +1,47 @@
+{
+  "base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+  "seed": 20261201,
+  "confirmation_seed": 20261202,
+  "samples": 1000,
+  "pilot_samples": 200,
+  "confidence": 0.95,
+  "probability_target_half_width": 0.032,
+  "battery_mass_kg": 2.5,
+  "layout": "hip",
+  "controller": [0.1, 0.4, 0.3, 0.2],
+  "phase_rms": [0.03, 0.085, 0.15],
+  "reserves": [0.0, 0.15],
+  "gait_tolerance": 0.005,
+  "risk_tolerances": {"E": 0.01, "G": 0.01, "J": 0.01},
+  "tolerance_multipliers": [0.5, 1.0, 2.0],
+  "uncertainties": {
+    "soc": [0.05, 1.0], "initial_fatigue": [0.0, 0.3],
+    "alpha": [0.5, 1.5], "reference_power": [4.0, 7.0],
+    "fatigue_accumulation_per_min": [0.004, 0.012],
+    "fatigue_recovery_per_min": [0.02, 0.1],
+    "efficiency": [0.55, 0.7], "assist_metabolic_gain": [1.5, 2.5]
+  },
+  "design_grid": {
+    "mass": [1, 1.5, 2, 2.5, 3, 3.5, 4],
+    "a0": [0, 0.1, 0.2], "a_theta": [0, 0.2, 0.4, 0.6],
+    "a_fatigue": [0, 0.15, 0.3, 0.45], "a_soc": [0, 0.1, 0.2],
+    "phase": [-0.05, 0.0, 0.05], "layout": ["hip", "hip_knee"]
+  },
+  "deployment": {
+    "conditional_only": true, "rental_hours": 3.0, "rental_net_Wh": 58.5,
+    "rental_physical_benefit_Wh_assumption": 0.0,
+    "rescue_hours": 2.0, "rescue_net_Wh": 25.0,
+    "close_h": 10.0, "response_h": 0.25,
+    "transport_h": 0.25, "inspection_h": 0.1,
+    "rescue_shortage_tolerance": 0.05, "rescue_availability_minimum": 0.95,
+    "visitor_devices": [50, 100, 150, 200, 300, 400],
+    "demand_days": [[180, 200], [100, 50], [20, 700]],
+    "costs": {
+      "device_annual": 1400, "battery_annual": 500, "charger_annual": 100,
+      "maintenance_annual": 640, "electricity_kWh": 0.8,
+      "battery_wear_kWh": 0.5, "labor_annual": 100000,
+      "labor_trip": 3, "transfer_trip": 5, "rental_price": 80
+    }
+  },
+  "interpretation": "All uncertainty distributions, risk tolerances, candidate grids and full-service inputs are declared exploratory assumptions, not measured population or operational data. Safety threshold and actuator layouts remain frozen. No inference of deployability from diagnostic runs."
+}

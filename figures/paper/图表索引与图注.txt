@@ -1,0 +1,71 @@
+论文图表索引与图注
+
+Fig01_terrain_profiles
+三条合成上行路线的真实配置剖面。背景区分边界近似与未覆盖路段；横轴为沿坡距离。
+证据类型：computed
+数据：exoskeleton_scenarios.json, results/biomechanics/route_data_coverage.csv
+
+Fig02_metabolic_evidence
+代谢文献核对。a 为不同速度协议下的结构比较，不作配对误差验证；b 为已参与选定 beta 的标定一致性；c 为独立踝部研究的系数迁移检查。SE、SD 含义分别保留。
+证据类型：literature_comparison_with_protocol_limits
+数据：results/experiments/E02_model_comparison.csv, results/experiments/E02_assistance_literature.csv, data/literature/minetti_uphill.csv, data/literature/source_notes.txt
+
+Fig03_break_even_assistance
+历史平均功率模型的瞬时穿戴收支阈值，固定 1 m/s 和初始疲劳。超过比例 1 表示额定平均功率不足；比例低于 1 仍需检查关节约束。
+证据类型：historical_model_analytic_diagnostic
+数据：results/experiments/E02_break_even.csv
+
+Fig04_state_trajectories
+分相位诊断模型的实际积分轨迹：到达、疲劳停止和低电断电示例。灰区为休息。本图未强制关节安全，不能解释为可部署任务轨迹。
+证据类型：unsafe_diagnostic_not_dispatch
+数据：results/experiments/E03_trajectories.csv
+
+Fig05_executed_ascent
+固定 3 km 任务的已执行爬升，不是统一的耐力上限。三角表示到达，零位叉号表示未出发；历史、分相位诊断、安全拒绝三种证据分列。重复路线耐力结果另存 E03_extended.csv。
+证据类型：computed
+数据：results/experiments/E03_baseline.csv, results/experiments/E03_extended.csv
+
+Fig06_battery_stopping_map
+离散电池质量—SOC 网格。颜色表示实际终止事件，格内数字为爬升米数；SOC 轴为采样类别，不暗示连续边界。图中储备为零，正储备对照见风险表。
+证据类型：computed
+数据：results/experiments/E03_battery_grid.csv
+
+Fig07_joint_waveforms
+首段髋膝候选波形诊断。需求、拟议助力和拟议人体残余力矩按单侧显示，红虚线为正负 120 N·m。安全域为空时这些输出未被执行，踝关节曲线重合表示未提供踝助力。
+证据类型：proposed_waveform_rejected_not_executed
+数据：results/experiments/E04_waveforms.csv
+
+Fig08_risk_intervals
+固定电池、控制与布局，代表性 S1 工况每组 1000 个共同随机样本，误差 RMS 为 8.5%。实心点为可识别概率及 Wilson 区间；未知风险只画区间，粗淡线为覆盖识别界。拒绝率和完成率同时报告。
+证据类型：computed
+数据：results/experiments/E05_risk_summary.csv, configs/experiments_v2.json
+
+Fig09_risk_priority_map
+SOC 与负重缩放的有限情景优先级。每格使用 -8.5%、0、+8.5% 三个明确相位偏差，不解释为人口概率。关节安全优先，无法评估时保留未知；风险容许值及扫描另存配置与 E06_tolerance_scan.csv。
+证据类型：computed
+数据：results/experiments/E06_priority_map.csv, results/experiments/E06_tolerance_scan.csv
+
+Fig10_design_frontier_status
+新版没有安全可行前沿，左图给出不依赖反馈增益的踝关节排除证据。右图仅为历史平均功率三目标非支配集的二维投影，以星号表示；不能作为新版可部署前沿。
+证据类型：infeasible_new_grid_with_historical_reference
+数据：results/experiments/E07_certificates.csv, results/experiments/E08_historical_reference_frontier.csv, results/experiments/optimization/grid_T_S1_soc1.0.csv, results/experiments/optimization/grid_R_S1_soc1.0.csv
+
+Fig11_signed_sensitivity
+固定设计、零储备、8.5% RMS 的诊断模型参数秩关联。200 次成对重抽样保留方向和不确定性。相位使用绝对误差；这不是因果效应或方差贡献率，安全拒绝模型的不同观测口径另存风险表。
+证据类型：exploratory_association_not_variance_decomposition
+数据：results/experiments/E09_signed_sensitivity_intervals.csv
+
+Fig12_conditional_fleet_scenarios
+仅为外部完整服务输入下的事件调度情景：租赁 3 h、补电 58.5 Wh，需求日和成本均为显式假设；救援任务 2 h、25 Wh。物理任务安全接入仍无可行解，本图不构成实际投放或可出队承诺。
+证据类型：conditional_logistics_not_deployment_recommendation
+数据：results/experiments/E10_conditional_fleets.csv, results/experiments/E10_rescue_scenarios.csv, configs/experiments_v2.json
+
+FigS01_held_out_biomechanics
+受试者留出及受试者内地形条件留出误差。归一化力矩参考的验证，不是负重救援或穿戴外骨骼条件的外部验证。
+证据类型：computed
+数据：results/experiments/E04_loso_extended.csv, results/experiments/E04_leave_condition_out.csv
+
+FigS02_numerical_convergence
+分别改变积分容差与相位节点。相位加密只是对既有曲线插值，不增加实测信息；细网格之间的通过标准与事件分类见 E01_convergence_checks.csv。
+证据类型：computed
+数据：results/experiments/E01_convergence.csv, results/experiments/E01_convergence_checks.csv

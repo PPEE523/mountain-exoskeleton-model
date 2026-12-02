@@ -1,0 +1,12 @@
+E09 one-factor T S1 False
+E09 one-factor T S1 True
+E09 one-factor T S2 False
+E09 one-factor T S2 True
+E09 one-factor T S3 False
+E09 one-factor T S3 True
+E09 one-factor R S1 False
+E09 one-factor R S1 True
+E09 one-factor R S2 False
+E09 one-factor R S2 True
+E09 one-factor R S3 False
+E09 one-factor R S3 True

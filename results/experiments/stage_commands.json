@@ -1,0 +1,120 @@
+[
+  {
+    "stage": "baseline_tests",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/baseline_tests.txt"
+  },
+  {
+    "stage": "historical_reproduction",
+    "command": [
+      "python",
+      "reproduce.py",
+      "--check"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/historical_reproduction.txt"
+  },
+  {
+    "stage": "observation_tests",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/observation_tests.txt"
+  },
+  {
+    "stage": "foundation",
+    "command": [
+      "python",
+      "experiments/foundation.py"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/foundation.txt"
+  },
+  {
+    "stage": "dynamics",
+    "command": [
+      "python",
+      "experiments/simulation.py",
+      "dynamics"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/dynamics.txt"
+  },
+  {
+    "stage": "risk",
+    "command": [
+      "python",
+      "experiments/simulation.py",
+      "risk",
+      "--workers",
+      "4"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/risk.txt"
+  },
+  {
+    "stage": "priority",
+    "command": [
+      "python",
+      "experiments/simulation.py",
+      "priority"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/priority.txt"
+  },
+  {
+    "stage": "optimization",
+    "command": [
+      "python",
+      "experiments/decisions.py",
+      "optimization"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/optimization.txt"
+  },
+  {
+    "stage": "deployment",
+    "command": [
+      "python",
+      "experiments/decisions.py",
+      "deployment"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/deployment.txt"
+  },
+  {
+    "stage": "robustness",
+    "command": [
+      "python",
+      "experiments/robustness.py"
+    ],
+    "execution": "individual_stage_invocation",
+    "exit_code": 0,
+    "log": "results/experiments/logs/robustness.txt"
+  }
+]

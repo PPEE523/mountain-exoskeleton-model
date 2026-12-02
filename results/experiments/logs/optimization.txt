@@ -1,0 +1,12 @@
+E07 T S1 0.25 6048 certified infeasible
+E07 T S1 1.0 6048 certified infeasible
+E07 T S2 0.25 6048 certified infeasible
+E07 T S2 1.0 6048 certified infeasible
+E07 T S3 0.25 6048 certified infeasible
+E07 T S3 1.0 6048 certified infeasible
+E07 R S1 0.25 6048 certified infeasible
+E07 R S1 1.0 6048 certified infeasible
+E07 R S2 0.25 6048 certified infeasible
+E07 R S2 1.0 6048 certified infeasible
+E07 R S3 0.25 6048 certified infeasible
+E07 R S3 1.0 6048 certified infeasible

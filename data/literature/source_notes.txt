@@ -1,0 +1,32 @@
+Primary-source checks, accessed 2026-12-02.
+
+Minetti et al. 2002, DOI 10.1152/japplphysiol.01177.2001.
+Publisher: https://doi.org/10.1152/japplphysiol.01177.2001
+Paper copy: https://runscribe.com/wp-content/uploads/power/Minetti2002.pdf
+Table 2 p.1042 supplies uphill minimum net walking costs (mean +/- SD).
+The cost is based on measured-minus-resting oxygen consumption and nominal treadmill speed.
+It is a minimum over measured speeds, not a fixed-speed power observation.
+The level optimum speed is 1.0 +/- 0.3 m/s; at +45% it is 0.69 m/s.
+The published polynomial uses net J/kg/m and grade tan(angle), not degrees or percent.
+The polynomial and its fitting data are not independent validation of each other.
+Fixed-speed Pandolf comparisons against the speed-minimum series are structural comparisons,
+not matched-condition prediction errors. Fatigue is set to zero in this comparison.
+
+Ding et al. 2016, DOI 10.1186/s12984-016-0196-8.
+Author repository: https://dash.harvard.edu/entities/publication/73120379-1b8f-6bd4-e053-0100007fdf3b
+Paper: https://dash.harvard.edu/bitstreams/7312037d-fbbb-6bd4-e053-0100007fdf3b/download
+Published p.6 Results reports bilateral exosuit positive power and metabolic reductions.
+The study used 1.5 m/s and 23 kg load. Power used 8 participants; metabolic results used 6.
+Means and SE are retained. beta=2 already drew on these data; this is calibration consistency.
+
+Mooney and Herr 2016, DOI 10.1186/s12984-016-0111-3.
+Paper: https://aspirin.media.mit.edu/biomechatronics/wp-content/uploads/sites/8/2013/04/art3A10.11862Fs12984-016-0111-3.pdf
+Results p.6-7 and abstract: per-leg positive exoskeleton power 0.105 +/- 0.008 W/kg.
+Use bilateral 0.210 W/kg for comparison with the project's bilateral definition.
+Powered-off minus powered net metabolic cost is 3.82-3.28=0.54 W/kg.
+The paired difference SE is not provided in the extracted text; do not invent an error bar.
+This external ankle study at 1.4 m/s checks coefficient transfer, not hiking-model validation.
+
+No stair gas-exchange or loaded-joint calibration observations were inferred from Camargo.
+Those parameters remain sensitivity assumptions. Source PDFs were read through web retrieval;
+the repository contains transcribed scalar data and citations, not redistributed full articles.

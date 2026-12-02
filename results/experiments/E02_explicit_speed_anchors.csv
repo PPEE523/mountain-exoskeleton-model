@@ -1,0 +1,3 @@
+grade_fraction,walking_cost_J_kg_m,SD_J_kg_m,n_subjects,speed_m_s_when_explicit,doi,source_location,pandolf_net_cost_J_kg_m,error_J_kg_m,interpretation
+0.00,1.64,0.50,10,1.0,10.1152/japplphysiol.01177.2001,Table 2 page 1042; mean minimum walking cost,1.8000000000000003,0.16000000000000036,group_mean_anchor_check_not_population_validation
+0.45,17.33,1.11,10,0.69,10.1152/japplphysiol.01177.2001,Table 2 page 1042; net metabolic cost,17.219782608695652,-0.11021739130434582,group_mean_anchor_check_not_population_validation

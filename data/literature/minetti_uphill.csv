@@ -1,0 +1,8 @@
+grade_fraction,walking_cost_J_kg_m,SD_J_kg_m,n_subjects,speed_m_s_when_explicit,doi,source_location
+0.00,1.64,0.50,10,1.0,10.1152/japplphysiol.01177.2001,Table 2 page 1042; mean minimum walking cost
+0.10,4.68,0.34,10,,10.1152/japplphysiol.01177.2001,Table 2 page 1042; minimum over measured walking speeds
+0.20,8.07,0.57,10,,10.1152/japplphysiol.01177.2001,Table 2 page 1042; minimum over measured walking speeds
+0.30,11.29,1.14,10,,10.1152/japplphysiol.01177.2001,Table 2 page 1042; minimum over measured walking speeds
+0.35,12.72,0.76,10,,10.1152/japplphysiol.01177.2001,Table 2 page 1042; minimum over measured walking speeds
+0.40,14.75,0.61,10,,10.1152/japplphysiol.01177.2001,Table 2 page 1042; minimum over measured walking speeds
+0.45,17.33,1.11,10,0.69,10.1152/japplphysiol.01177.2001,Table 2 page 1042; net metabolic cost

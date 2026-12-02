@@ -1,0 +1,8 @@
+{
+  "status": "no_feasible_frozen_design_frontier",
+  "deterministic_candidates": 72576,
+  "certificate_excluded": 72576,
+  "reference_simulations": 84,
+  "independent_MC_confirmation": "not_applicable_no_selected_feasible_design",
+  "note": "No continuous global optimum or deployment claim; do not relax ankle limit to create a frontier."
+}
