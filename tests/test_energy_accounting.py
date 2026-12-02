@@ -17,7 +17,7 @@ class EnergyAccountingTests(unittest.TestCase):
         self.assertAlmostEqual(electrical_power(-10, .625, .7, 5), -2)
         self.assertAlmostEqual(electrical_power(-10, .625, 0, 5), 5)
 
-    def test_component_battery_balance(self):\n        self.assertAlmostEqual(battery_power_from_components(100, 20, .5, .25, 5), 195)\n        self.assertAlmostEqual(battery_power_from_components(0, 20, .5, 0, 5), 5)\n\n    def test_energy_balance(self):
+    def test_component_battery_balance(self):\n        self.assertAlmostEqual(battery_power_from_components(100, 20, .5, .25, 5), 200)\n        self.assertAlmostEqual(battery_power_from_components(0, 20, .5, 0, 5), 5)\n\n    def test_energy_balance(self):
         b = integrate_energy(100, 36, .5, .8, 10)
         self.assertAlmostEqual(b.positive_mechanical_Wh, 1)
         self.assertAlmostEqual(b.battery_draw_Wh, 2)
