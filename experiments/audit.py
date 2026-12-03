@@ -10,14 +10,14 @@ import subprocess
 import numpy as np
 import scipy
 
-from common import ROOT,OUT,SETTINGS,read,write,save_json,sha256
+from common import ROOT,OUT,FIGURES,SETTINGS,read,save_json,sha256
 
 
 def main():
     counts={};balance=0.;safe_peak=0.;total=0;all_events=Counter()
     output_files=sorted(OUT.rglob("*.csv"))
     for path in output_files:
-        with path.open() as stream:
+        with path.open(encoding="utf-8") as stream:
             rows=csv.DictReader(stream)
             count=0
             for row in rows:
@@ -26,6 +26,12 @@ def main():
                     values=[float(row[key]) for key in ("used_Wh","discharged_Wh","recovered_Wh")]
                     residual=abs(values[0]-values[1]+values[2]);balance=max(balance,residual)
                     assert residual<1e-6,(path,residual)
+                if row.get("net_mechanical_Wh"):
+                    net, positive, negative = (float(row[k]) for k in
+                        ("net_mechanical_Wh", "positive_Wh", "negative_Wh"))
+                    assert abs(net-positive+negative)<1e-6, (path, net, positive, negative)
+                if row.get("human_net_Wh"):
+                    assert 0 <= float(row["human_net_Wh"]) <= float(row["human_Wh"])+1e-6, path
                 if "distance" in row:
                     for key in ("distance","ascent","minutes","human_Wh"):
                         if row.get(key):assert math.isfinite(float(row[key])) and float(row[key])>=-1e-7,(path,key)
@@ -38,7 +44,7 @@ def main():
                         safe_peak=max(safe_peak,float(row["peak_Nm"]))
                     if "reserve0.15" in path.stem:
                         assert "depletion" not in row["event"].split("+")
-            counts[str(path.relative_to(OUT))]=count
+            counts[path.relative_to(OUT).as_posix()]=count
     assert counts["E03_baseline.csv"]==144
     assert counts["E03_battery_grid.csv"]==1176
     assert counts["E05_risk_summary.csv"]==216
@@ -54,14 +60,14 @@ def main():
         if unknown:assert math.isnan(float(row["probability"])),"Unknown samples must not become a zero estimate"
         elif float(row["probability"])==0:
             assert float(row["sample_interval_upper"])>0.,"Zero observations do not prove zero population risk"
-    manifest=json.loads((ROOT/"figures/paper/figure_manifest.json").read_text())
+    manifest=json.loads((FIGURES/"figure_manifest.json").read_text(encoding="utf-8"))
     main_figures=[entry for entry in manifest if isinstance(entry["id"],int)]
     assert len(main_figures)==12
     for entry in manifest:
         for name,digest in entry["input_sha256"].items():
             assert sha256(ROOT/name)==digest,(entry["id"],name)
         for suffix in ("png","pdf","svg"):
-            path=ROOT/"figures/paper"/(entry["stem"]+"."+suffix)
+            path=FIGURES/(entry["stem"]+"."+suffix)
             assert path.stat().st_size>1000
     log=OUT/"logs/unit_tests.txt"
     if not log.exists():log=OUT/"logs/observation_tests.txt"
@@ -82,21 +88,25 @@ def main():
             "Stair residual, metabolic conversion and efficiency remain scenario assumptions",
             "E10 physical performance-to-rental coupling blocked; external logistics assumptions only"],
         interpretation="Passing invariants establishes computational consistency of the stated experiments, not physical deployability."))
-    sources=[ROOT/"coupled_model.py",ROOT/"tests/test_experiment_observation.py"]
+    sources=sorted(ROOT.glob("*.py"))+sorted((ROOT/"tests").glob("*.py"))
     sources+=sorted((ROOT/"experiments").glob("*.py"))+sorted((ROOT/"configs").glob("*.json"))
     sources+=sorted((ROOT/"data/literature").glob("*"))
-    receipt=dict(base_commit=SETTINGS["base_commit"],branch="work/experiments-v2-20261202",
-        source_revision="0719207 + recorded optional observer and experiment layer",
+    try:
+        source_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        source_revision = None
+    receipt=dict(configuration_base_commit=SETTINGS["base_commit"], model="integrated-v2.0",
+        source_revision=source_revision,
         python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,
         seed=SETTINGS["seed"],samples_per_condition=SETTINGS["samples"],
-        source_sha256={str(path.relative_to(ROOT)):sha256(path) for path in sources if path.is_file()},
-        input_sha256={str(path.relative_to(ROOT)):sha256(path) for path in
+        source_sha256={path.relative_to(ROOT).as_posix():sha256(path) for path in sources if path.is_file()},
+        input_sha256={path.relative_to(ROOT).as_posix():sha256(path) for path in
             [ROOT/"exoskeleton_scenarios.json",ROOT/"results/biomechanics/group_profiles.csv",
              ROOT/"results/biomechanics/participant_peak_summary.csv",ROOT/"results/biomechanics/subject_profiles.csv"] if path.exists()},
-        missing_original_inputs=[str(path.relative_to(ROOT)) for path in
+        missing_original_inputs=[path.relative_to(ROOT).as_posix() for path in
             [ROOT/"results/biomechanics/subject_profiles.csv"] if not path.exists()],
-        result_sha256={str(path.relative_to(ROOT)):sha256(path) for path in output_files},
-        figure_sha256={str(path.relative_to(ROOT)):sha256(path) for path in sorted((ROOT/"figures/paper").glob("*")) if path.is_file()})
+        result_sha256={path.relative_to(ROOT).as_posix():sha256(path) for path in output_files},
+        figure_sha256={path.relative_to(ROOT).as_posix():sha256(path) for path in sorted(FIGURES.glob("*")) if path.is_file()})
     save_json("run_manifest",receipt)
     print("Audit passed: 72,000 sample runs, 12 main figures, all energy/interval/safety invariants",flush=True)
 

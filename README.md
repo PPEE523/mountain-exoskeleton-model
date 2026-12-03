@@ -1,26 +1,26 @@
 # 山地景区助行外骨骼建模与复现
 
-V1.0 Theory 的中文初稿与模块接口见 [中文论文初稿](docs/山地景区助行外骨骼_中文论文初稿.md) 和 [理论验收](docs/理论建模_V1.0_验收.md)。
+从 [V2.0 项目整合说明](docs/项目整合_V2.0.md) 查版本、验证和复现入口，从 [统一能量模型](THEORY_ENERGY_MODEL.md) 查正负功、电池和人体代谢定义。V1.0 的模型推导与接口保存在 [中文论文初稿](docs/山地景区助行外骨骼_中文论文初稿.md) 和 [理论验收](docs/理论建模_V1.0_验收.md)。
 
-## 阶段二实验与论文图
+## 冻结版实验与论文图
 
 基于冻结提交 `0719207` 的实验结果见 [验证与交付说明](EXPERIMENTS_V2.txt)。已完成 72 组、共 72,000 次固定设计风险模拟，保存 E1–E10 的检查、诊断及情景输出，并提供 [12 张主图合并 PDF](figures/paper/All_12_figures.pdf)、[总览](figures/paper/Contact_sheet_12_figures.png)、[PNG/PDF/SVG 原图及中文图注](figures/paper)。
 
 计算检查通过不代表设备已验证可用：当前髋/髋膝布局的安全选型无可行前沿，图 10 保留排除证据及历史对照；图 12 是外部完整服务输入下的条件运营情景。具体适用范围见交付说明和各图图注。
 
-完整重算（在仓库根目录，先安装 `requirements-data.txt`，并解压数据 Release 以取得 `subject_profiles.csv`）：
+在整合版重算 E1–E10 前，安装 `requirements-data.txt` 并解压数据 Release 以取得 `subject_profiles.csv`。重算输出在 `results/experiments-integrated/`，包含表格、日志、哈希及 `figures/`。
 
 ```bash
 python experiments/run_all.py --workers 4
 ```
 
-仅根据已提交的结果表重建图和核对资产：
+仅根据该目录内整合版结果表重建图：
 
 ```bash
 python experiments/run_all.py --figures-only
 ```
 
-实验配置在 `configs/experiments_v2.json`，逐样本记录在 `results/experiments/samples/`，日志与源文件/输出哈希在 `results/experiments/`。原始 MAT 可沿用此前下载缓存；缺少时两项原始文件测试会跳过，原始文件算术核对不执行。仿真器仅新增默认关闭的时序观察输出，冻结理论方程和场景阈值沿用原版。
+实验配置在 `configs/experiments_v2.json`。如需严格复现已提交的冻结结果，使用 `6315f9b` 对应工作树。原始 MAT 可沿用此前下载缓存，缺少时会跳过两项依赖原始文件的测试与原始工况算术核对。
 
 本仓库对应英文初稿 *When Does Hiking Assistance Pay for Its Weight?*，包含论文表 1–7 的场景输入、数值模型和计算结果。路线为人工构造，结果描述指定参数下的模型行为。关节超限概率仍需实测力矩数据标定。
 

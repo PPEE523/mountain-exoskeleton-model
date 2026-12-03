@@ -1,4 +1,4 @@
-"""Run the frozen-theory experiments and figures, retaining each command log."""
+"""Run experiments on the integrated model in a separate output directory."""
 import argparse
 import subprocess
 import sys
@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--figures-only",action="store_true")
     args=parser.parse_args()
     if args.workers<1:parser.error("workers must be positive")
-    commands=[("figures",["experiments/figures.py"]),("audit",["experiments/audit.py"])]
+    commands=[("figures",["experiments/figures.py"])]
     if not args.figures_only:
         commands=[("unit_tests",["-m","unittest","discover","-s","tests","-v"]),
             ("historical_reproduction",["reproduce.py","--check"]),
@@ -23,18 +23,19 @@ def main():
             ("priority",["experiments/simulation.py","priority"]),
             ("optimization",["experiments/decisions.py","optimization"]),
             ("deployment",["experiments/decisions.py","deployment"]),
-            ("robustness",["experiments/robustness.py"])]+commands
+            ("robustness",["experiments/robustness.py"])]+commands+[("audit",["experiments/audit.py"])]
     (OUT/"logs").mkdir(parents=True,exist_ok=True)
     runs=[]
     for name,arguments in commands:
         start=time.perf_counter();print("START",name,flush=True)
-        with (OUT/"logs"/(name+".txt")).open("w") as log:
+        log_path = OUT/"logs"/(name+".txt")
+        with log_path.open("w", encoding="utf-8") as log:
             result=subprocess.run([sys.executable,*arguments],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
         runs.append(dict(stage=name,command=["python",*arguments],exit_code=result.returncode,
                          elapsed_seconds=time.perf_counter()-start))
-        save_json("execution_log",runs)
+        save_json("figure_rebuild_log" if args.figures_only else "execution_log",runs)
         if result.returncode:
-            raise SystemExit(f"{name} failed; inspect results/experiments/logs/{name}.txt")
+            raise SystemExit(f"{name} failed; inspect {log_path}")
         print("DONE",name,flush=True)
 
 

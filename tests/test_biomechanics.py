@@ -50,9 +50,10 @@ class DataChecks(unittest.TestCase):
         self.assertEqual(len(subjects), 22)
         self.assertAlmostEqual(subjects["AB06"]["mass_kg"], 74.84)
 
-    @unittest.skipUnless((ROOT / "data/biomechanics/raw/AB06").exists(), "Download AB06 first")
     def test_original_stair_condition_is_inches(self):
-        file = next((ROOT / "data/biomechanics/raw/AB06").glob("*/stair/conditions/stair_1_*.mat"))
+        file = next((ROOT / "data/biomechanics/raw/AB06").glob("*/stair/conditions/stair_1_*.mat"), None)
+        if file is None:
+            self.skipTest("Download an original AB06 four-inch stair condition first")
         _, table, meta = read_table(file)
         self.assertAlmostEqual(float(meta["stairHeight"])*.0254, .1016)
         self.assertTrue(np.all(np.diff(table["Header"]) > 0))

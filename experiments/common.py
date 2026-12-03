@@ -1,4 +1,4 @@
-"""Shared I/O and explicit assumption handling for the frozen-theory experiments."""
+"""Shared I/O for reruns on the integrated model."""
 import csv
 from contextlib import contextmanager
 import hashlib
@@ -8,8 +8,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT / "results/experiments"
-SETTINGS = json.loads((ROOT / "configs/experiments_v2.json").read_text())
+OUT_REL = "results/experiments-integrated"
+OUT = ROOT / OUT_REL
+FIGURES = OUT / "figures"
+SETTINGS = json.loads((ROOT / "configs/experiments_v2.json").read_text(encoding="utf-8"))
 
 
 def write(name, rows):

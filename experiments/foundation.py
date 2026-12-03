@@ -257,11 +257,19 @@ def original_trial_checks():
     from camargo_tables import read_table,read_subjects
     raw=ROOT/"data/biomechanics/raw"
     if not (raw/"SubjectInfo.mat").exists():
-        save_json("E04_original_data_status",dict(status="not_available",checks=0))
+        save_json("E04_original_data_status", dict(status="not_available", checks=0,
+                                                  reason="missing_subject_metadata"))
+        return
+    ramp_trials = sorted((raw/"AB06").glob("*/ramp/id/*.mat"))
+    complete_trials = [source for source in ramp_trials if all(
+        (source.parent.parent/sensor/source.name).is_file() for sensor in ("ik", "jp"))][:3]
+    if not complete_trials:
+        save_json("E04_original_data_status", dict(status="not_available", checks=0,
+                                                  reason="missing_complete_ab06_ramp_trials"))
         return
     mass=read_subjects(raw/"SubjectInfo.mat")["AB06"]["mass_kg"]
     rows=[]
-    for source in sorted((raw/"AB06").glob("*/ramp/id/*.mat"))[:3]:
+    for source in complete_trials:
         _,moments,_=read_table(source)
         _,angles,_=read_table(source.parent.parent/"ik"/source.name)
         _,powers,_=read_table(source.parent.parent/"jp"/source.name)
@@ -282,6 +290,9 @@ def original_trial_checks():
                     raw_time_step_s=float(np.median(np.diff(time))),
                     interpretation="raw_trial_arithmetic_check_not_loaded_joint_validation"))
     write("E04_original_trial_unit_checks",rows)
+    save_json("E04_original_data_status", dict(
+        status="complete" if len(complete_trials)==3 else "partial",
+        trials=len(complete_trials), checks=len(rows)))
 
 
 def main():

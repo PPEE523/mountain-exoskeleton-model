@@ -13,10 +13,9 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from PIL import Image, ImageOps
 
-from common import ROOT, OUT, SETTINGS, read, sha256
+from common import ROOT, FIGURES, OUT_REL, SETTINGS, read, sha256
 from model import config
 
-FIGURES = ROOT/"figures/paper"
 COLORS = ["#0072B2", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#777777"]
 plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":9,
     "axes.labelsize":9,"axes.titlesize":10,"legend.fontsize":8,
@@ -40,15 +39,16 @@ def make(rows,cols,title,size=None):
 
 def save(fig,number_,slug,caption,files,status="computed"):
     stem=f"Fig{number_:02d}_{slug}" if isinstance(number_,int) else number_+"_"+slug
-    fig.text(.015,.012,"Frozen theory 0719207 | scenario inputs and uncertainty assumptions recorded",fontsize=7,color="#555555")
+    fig.text(.015,.012,"Integrated V2.0 | scenario inputs and uncertainty assumptions recorded",fontsize=7,color="#555555")
     for suffix in ("png","pdf","svg"):
         target=FIGURES/(stem+"."+suffix)
         fig.savefig(target,dpi=300)
         if suffix=="svg":
-            target.write_text("\n".join(line.rstrip() for line in target.read_text().splitlines())+"\n")
+            target.write_text("\n".join(line.rstrip() for line in target.read_text(encoding="utf-8").splitlines())+"\n",
+                              encoding="utf-8")
     if isinstance(number_,int):BOOK.savefig(fig)
     MANIFEST.append(dict(id=number_,stem=stem,caption_zh=caption,evidence_status=status,
-                         inputs=files,base_commit=SETTINGS["base_commit"],
+                         inputs=files,model="integrated-v2.0",configuration_base_commit=SETTINGS["base_commit"],
                          input_sha256={file:sha256(ROOT/file) for file in files}))
     plt.close(fig)
 
@@ -106,7 +106,7 @@ def fig02():
     ax.text(.5,.93,"Bilateral positive power: 0.210 W/kg\nDifferent device and protocol",transform=ax.transAxes,ha="center",va="top",fontsize=8)
     ax.grid(axis="y")
     save(fig,2,"metabolic_evidence","代谢文献核对。a 为不同速度协议下的结构比较，不作配对误差验证；b 为已参与选定 beta 的标定一致性；c 为独立踝部研究的系数迁移检查。SE、SD 含义分别保留。",
-        ["results/experiments/E02_model_comparison.csv","results/experiments/E02_assistance_literature.csv",
+        [f"{OUT_REL}/E02_model_comparison.csv",f"{OUT_REL}/E02_assistance_literature.csv",
          "data/literature/minetti_uphill.csv","data/literature/source_notes.txt"],"literature_comparison_with_protocol_limits")
 
 
@@ -122,7 +122,7 @@ def fig03():
     ax.text(.02,.97,"2.5 kg battery; 4.5 kg frame; F = 0.10; beta = 2\nEnergy break-even alone does not imply torque feasibility",transform=ax.transAxes,va="top",fontsize=8)
     ax.legend(loc="lower right");ax.grid()
     save(fig,3,"break_even_assistance","历史平均功率模型的瞬时穿戴收支阈值，固定 1 m/s 和初始疲劳。超过比例 1 表示额定平均功率不足；比例低于 1 仍需检查关节约束。",
-         ["results/experiments/E02_break_even.csv"],"historical_model_analytic_diagnostic")
+         [f"{OUT_REL}/E02_break_even.csv"],"historical_model_analytic_diagnostic")
 
 
 def fig04():
@@ -142,7 +142,7 @@ def fig04():
             ax.set(xlabel="Time (min)",ylabel=label,title=f"{chr(97+i*3+j)}) {title}")
             ax.grid()
     save(fig,4,"state_trajectories","分相位诊断模型的实际积分轨迹：到达、疲劳停止和低电断电示例。灰区为休息。本图未强制关节安全，不能解释为可部署任务轨迹。",
-         ["results/experiments/E03_trajectories.csv"],"unsafe_diagnostic_not_dispatch")
+         [f"{OUT_REL}/E03_trajectories.csv"],"unsafe_diagnostic_not_dispatch")
 
 
 def fig05():
@@ -166,7 +166,7 @@ def fig05():
             ax.grid(axis="y")
     axes[0,0].legend(ncol=4,title="Device mode",fontsize=8)
     save(fig,5,"executed_ascent","固定 3 km 任务的已执行爬升，不是统一的耐力上限。三角表示到达，零位叉号表示未出发；历史、分相位诊断、安全拒绝三种证据分列。重复路线耐力结果另存 E03_extended.csv。",
-         ["results/experiments/E03_baseline.csv","results/experiments/E03_extended.csv"])
+         [f"{OUT_REL}/E03_baseline.csv",f"{OUT_REL}/E03_extended.csv"])
 
 
 EVENTS=["arrival","fatigue","depletion","reserve","torque_infeasible","unsupported_terrain","budget_infeasible"]
@@ -192,7 +192,7 @@ def fig06():
     fig.legend(handles=[Patch(color=c,label=e.replace("_"," ")) for e,c in zip(EVENTS,EVENT_COLORS)],
                loc="lower center",bbox_to_anchor=(.5,.036),ncol=4,fontsize=7)
     save(fig,6,"battery_stopping_map","离散电池质量—SOC 网格。颜色表示实际终止事件，格内数字为爬升米数；SOC 轴为采样类别，不暗示连续边界。图中储备为零，正储备对照见风险表。",
-         ["results/experiments/E03_battery_grid.csv"])
+         [f"{OUT_REL}/E03_battery_grid.csv"])
 
 
 def product_indices(a,b):
@@ -217,7 +217,7 @@ def fig07():
             ax.grid()
     axes[0,0].legend(fontsize=7)
     save(fig,7,"joint_waveforms","首段髋膝候选波形诊断。需求、拟议助力和拟议人体残余力矩按单侧显示，红虚线为正负 120 N·m。安全域为空时这些输出未被执行，踝关节曲线重合表示未提供踝助力。",
-         ["results/experiments/E04_waveforms.csv"],"proposed_waveform_rejected_not_executed")
+         [f"{OUT_REL}/E04_waveforms.csv"],"proposed_waveform_rejected_not_executed")
 
 
 def fig08():
@@ -249,7 +249,7 @@ def fig08():
     axes[0,0].legend(handles=[Line2D([],[],marker="o",color=COLORS[0],label="Zero reserve"),
         Line2D([],[],marker="s",color=COLORS[2],label="15% reserve")],loc="center right")
     save(fig,8,"risk_intervals","固定电池、控制与布局，代表性 S1 工况每组 1000 个共同随机样本，误差 RMS 为 8.5%。实心点为可识别概率及 Wilson 区间；未知风险只画区间，粗淡线为覆盖识别界。拒绝率和完成率同时报告。",
-         ["results/experiments/E05_risk_summary.csv","configs/experiments_v2.json"])
+         [f"{OUT_REL}/E05_risk_summary.csv","configs/experiments_v2.json"])
 
 
 PRIORITIES=["none","E","G","J","E+G","E+J","G+J","E+G+J","unknown","insufficient_coverage","joint_safety"]
@@ -280,7 +280,7 @@ def fig09():
     fig.legend(handles=[Patch(color=PRIORITY_COLORS[k],label=PRIORITIES[k].replace("_"," ")) for k in used],
                loc="lower center",bbox_to_anchor=(.5,.035),ncol=4)
     save(fig,9,"risk_priority_map","SOC 与负重缩放的有限情景优先级。每格使用 -8.5%、0、+8.5% 三个明确相位偏差，不解释为人口概率。关节安全优先，无法评估时保留未知；风险容许值及扫描另存配置与 E06_tolerance_scan.csv。",
-         ["results/experiments/E06_priority_map.csv","results/experiments/E06_tolerance_scan.csv"])
+         [f"{OUT_REL}/E06_priority_map.csv",f"{OUT_REL}/E06_tolerance_scan.csv"])
 
 
 def fig10():
@@ -307,8 +307,8 @@ def fig10():
     ax.text(.03,.97,"Stars: nondominated in all three old objectives\nHistorical safety-unconstrained reference only",transform=ax.transAxes,va="top",fontsize=8)
     ax.legend(loc="lower right");ax.grid()
     save(fig,10,"design_frontier_status","新版没有安全可行前沿，左图给出不依赖反馈增益的踝关节排除证据。右图仅为历史平均功率三目标非支配集的二维投影，以星号表示；不能作为新版可部署前沿。",
-         ["results/experiments/E07_certificates.csv","results/experiments/E08_historical_reference_frontier.csv",
-          "results/experiments/optimization/grid_T_S1_soc1.0.csv","results/experiments/optimization/grid_R_S1_soc1.0.csv"],"infeasible_new_grid_with_historical_reference")
+         [f"{OUT_REL}/E07_certificates.csv",f"{OUT_REL}/E08_historical_reference_frontier.csv",
+          f"{OUT_REL}/optimization/grid_T_S1_soc1.0.csv",f"{OUT_REL}/optimization/grid_R_S1_soc1.0.csv"],"infeasible_new_grid_with_historical_reference")
 
 
 def fig11():
@@ -330,7 +330,7 @@ def fig11():
                    title=f"{user}-S1 diagnostic | {'Ascent' if outcome=='ascent' else 'Mismatch energy'}")
             ax.grid(axis="x")
     save(fig,11,"signed_sensitivity","固定设计、零储备、8.5% RMS 的诊断模型参数秩关联。200 次成对重抽样保留方向和不确定性。相位使用绝对误差；这不是因果效应或方差贡献率，安全拒绝模型的不同观测口径另存风险表。",
-         ["results/experiments/E09_signed_sensitivity_intervals.csv"],"exploratory_association_not_variance_decomposition")
+         [f"{OUT_REL}/E09_signed_sensitivity_intervals.csv"],"exploratory_association_not_variance_decomposition")
 
 
 def fig12():
@@ -352,7 +352,7 @@ def fig12():
     axes[0,2].legend()
     for ax in axes.flat:ax.grid()
     save(fig,12,"conditional_fleet_scenarios","仅为外部完整服务输入下的事件调度情景：租赁 3 h、补电 58.5 Wh，需求日和成本均为显式假设；救援任务 2 h、25 Wh。物理任务安全接入仍无可行解，本图不构成实际投放或可出队承诺。",
-         ["results/experiments/E10_conditional_fleets.csv","results/experiments/E10_rescue_scenarios.csv","configs/experiments_v2.json"],"conditional_logistics_not_deployment_recommendation")
+         [f"{OUT_REL}/E10_conditional_fleets.csv",f"{OUT_REL}/E10_rescue_scenarios.csv","configs/experiments_v2.json"],"conditional_logistics_not_deployment_recommendation")
 
 
 def supplementary():
@@ -366,7 +366,7 @@ def supplementary():
                        boxprops=dict(facecolor="#cce2ef"),medianprops=dict(color=COLORS[3]))
             ax.set(ylabel="Moment RMSE (N m/kg)",title=f"{title}\n{joint.capitalize()}");ax.grid(axis="y")
     save(fig,"FigS01","held_out_biomechanics","受试者留出及受试者内地形条件留出误差。归一化力矩参考的验证，不是负重救援或穿戴外骨骼条件的外部验证。",
-         ["results/experiments/E04_loso_extended.csv","results/experiments/E04_leave_condition_out.csv"])
+         [f"{OUT_REL}/E04_loso_extended.csv",f"{OUT_REL}/E04_leave_condition_out.csv"])
     checks=read("E01_convergence");fig,axes=make(1,2,"Numerical convergence of represented diagnostic dynamics",(10,4.5))
     for ax,axis in zip(axes[0],("rtol","phase_nodes")):
         for user,route in (("T","S1"),("R","S2")):
@@ -377,7 +377,7 @@ def supplementary():
         ax.set(xscale="log",yscale="log",xlabel="Relative tolerance" if axis=="rtol" else "Resampled phase nodes",ylabel="Energy difference to finest result (Wh)")
         ax.grid();ax.legend()
     save(fig,"FigS02","numerical_convergence","分别改变积分容差与相位节点。相位加密只是对既有曲线插值，不增加实测信息；细网格之间的通过标准与事件分类见 E01_convergence_checks.csv。",
-         ["results/experiments/E01_convergence.csv","results/experiments/E01_convergence_checks.csv"])
+         [f"{OUT_REL}/E01_convergence.csv",f"{OUT_REL}/E01_convergence_checks.csv"])
 
 
 def main():

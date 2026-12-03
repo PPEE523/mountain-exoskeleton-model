@@ -8,3 +8,4 @@ data/biomechanics/metadata/*.index.json
 data/biomechanics/metadata/download_manifest.jsonl
 results/biomechanics/stride_qc.csv
 results/biomechanics/subject_profiles.csv
+results/experiments-integrated/

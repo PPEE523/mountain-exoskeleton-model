@@ -5,6 +5,7 @@ from math import isfinite, radians, sin, tan
 import numpy as np
 from scipy.integrate import solve_ivp
 
+from energy_accounting import battery_power_from_components, metabolic_power
 from gait_coupling import assist_basis, power_coefficients, safe_interval
 from model import common, config
 
@@ -26,11 +27,14 @@ class Drive:
 
     def power(self, plus, minus, energy, capacity):
         """Net battery watts (positive discharge); rejected recovery dissipates."""
-        gross = plus / self.eta + self.idle_W
+        requested = battery_power_from_components(
+            plus, minus, self.eta, max(0., -self.kappa_minus), self.idle_W,
+            braking_cost=max(0., self.kappa_minus),
+        )
         if self.kappa_minus >= 0:
-            return gross + self.kappa_minus * minus
+            return requested
         charge_limit = self.charge_limit_W if energy < capacity else 0.
-        return max(-charge_limit, gross + self.kappa_minus * minus)
+        return max(-charge_limit, requested)
 
 
 def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
@@ -39,7 +43,8 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                      controller=None, *, phase_error=0., task_pace=False,
                      drive=Drive(), budget=False, control_minutes=1.,
                      negative_cap_W=np.inf, fatigue_cap=1., actuator_torque_caps=None,
-                     carried_load_kg=None, initial_fatigue=None, record=False):
+                     carried_load_kg=None, initial_fatigue=None, record=False,
+                     negative_work_cost=None, phase_penalty_gain=0.):
     """Angles in degrees, phase offsets in cycles, time in min, energy in Wh."""
     if (mode not in ("N", "P", "C", "D") or not 0 <= reserve <= 1 or not 0 <= soc <= 1
             or not 0 < fatigue_cap <= common["fatigue_limit"]
@@ -75,7 +80,10 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                              [common["assist_peak_torque_cap_Nm"]]*3, dtype=float)
     if torque_caps.shape != (3,) or not np.isfinite(torque_caps).all() or np.any(torque_caps < 0):
         raise ValueError("provide nonnegative hip, knee and ankle torque limits")
-    beta, penalty = common["assist_metabolic_gain"], common["mismatch_loss_coefficient"]
+    beta = common["assist_metabolic_gain"]
+    negative_cost = common["mismatch_loss_coefficient"] if negative_work_cost is None else negative_work_cost
+    if any(not isfinite(value) or value < 0 for value in (negative_cost, phase_penalty_gain)):
+        raise ValueError("metabolic penalties must be finite and nonnegative")
 
     def activity(slope, height, external):
         angle = radians(slope)
@@ -131,9 +139,9 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
     stop_segment = None
     trajectory = []
 
-    def metabolic(base, fatigue, plus, minus):
-        return max(rest, rest + (1+common["fatigue_metabolic_feedback"]*fatigue)*base
-                   - beta*plus + penalty*minus)
+    def metabolic(base, fatigue, plus, minus, error=0.):
+        return metabolic_power(rest, base, fatigue, common["fatigue_metabolic_feedback"],
+                               plus, beta, minus, negative_cost, error, phase_penalty_gain)
 
     def result(event):
         output = dict(event=event, trip_mode=mode,
@@ -142,8 +150,10 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                     distance=distance, ascent=ascent, minutes=elapsed,
                     route_distance=total_distance, fatigue=float(y[0]),
                     remaining_Wh=float(y[1]), minimum_Wh=minimum_energy,
-                    capacity_Wh=capacity, human_Wh=float(y[2]), used_Wh=float(initial-y[1]),
-                    positive_Wh=float(y[3]), negative_Wh=float(y[4]), overload_minutes=float(y[5]),
+                    capacity_Wh=capacity, human_Wh=float(y[2]),
+                    human_net_Wh=max(0., float(y[2])-rest*elapsed/60), used_Wh=float(initial-y[1]),
+                    positive_Wh=float(y[3]), negative_Wh=float(y[4]),
+                    net_mechanical_Wh=float(y[3]-y[4]), overload_minutes=float(y[5]),
                     joint_excess_minutes=float(y[6]), mismatch_Wh=float(y[7]),
                     nominal_Wh=float(y[8]), discharged_Wh=float(y[9]), recovered_Wh=float(y[10]),
                     peak_Nm=peak if covered else float("nan"),
@@ -277,7 +287,7 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                 amp, _ = held if held is not None else command(z)
                 plus = amp*pos if profile is not None else 0.
                 minus = amp*neg if profile is not None else 0.
-                human = metabolic(base, z[0], plus, minus)
+                human = metabolic(base, z[0], plus, minus, phase_error)
                 compare = human
                 over = excess = 0.
                 if profile is not None:
@@ -325,12 +335,14 @@ def simulate_coupled(ref, user, route, mode="D", mass=2.5, soc=1., gain=1.,
                         advance = 0. if resting else 60*v*(dt+local_time)
                         net_peak = (float(np.max(abs(demand-amp*basis)))
                                     if profile is not None and not resting else float("nan"))
+                        sample_time = elapsed+dt+float(local_time)
                         trajectory.append(dict(
-                            minutes=elapsed+dt+float(local_time), segment=index,
+                            minutes=sample_time, segment=index,
                             resting=resting, distance=distance+advance,
                             ascent=ascent+advance*sin(radians(slope)),
                             fatigue=float(state[0]), remaining_Wh=float(state[1]),
-                            human_Wh=float(state[2]), positive_Wh=float(state[3]),
+                            human_Wh=float(state[2]), human_net_Wh=max(0., float(state[2])-rest*sample_time/60),
+                            positive_Wh=float(state[3]), net_mechanical_Wh=float(state[3]-state[4]),
                             negative_Wh=float(state[4]), human_W=60*float(derivatives[2]),
                             battery_W=-60*float(derivatives[1]),
                             positive_W=60*float(derivatives[3]),

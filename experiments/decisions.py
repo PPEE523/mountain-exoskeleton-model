@@ -18,7 +18,8 @@ from deployment import Service, Pool, Request, Day, Turnover, Cost, assess_fleet
 
 
 def optimization():
-    # Re-run the original 1,344-point benchmark on this frozen solver.
+    # Re-run the original 1,344-point design grid on the integrated solver.
+    (OUT/"logs").mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="mcm-legacy-grid-") as temporary:
         command=("import sys;from pathlib import Path;import risk_analysis,safe_optimization;"
                  "risk_analysis.ROOT=Path(sys.argv[1]);safe_optimization.main()")
