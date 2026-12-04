@@ -1,0 +1,67 @@
+{
+  "limit_Nm": 120,
+  "E07_passed": 12,
+  "E07_max_abs_delta_Nm": 0.0,
+  "route_geometry": {
+    "boundary": 10,
+    "interpolation": 18,
+    "missing_phase": 2,
+    "unsupported": 1
+  },
+  "D01_cases": 5952,
+  "D01_total_with_counterfactuals": 23064,
+  "D02_mass_sensitivity_cases": 24800,
+  "active_LP_status_counts": {
+    "solved": 32928,
+    "unknown_reference": 3528
+  },
+  "active_LP_checks": {
+    "agree": 32928,
+    "unknown": 3528
+  },
+  "full_route_results": {
+    "ankle_status": {
+      "necessary_pass": 26,
+      "fail": 498,
+      "unknown": 52
+    },
+    "nominal_proposal_status": {
+      "necessary_pass": 26,
+      "fail": 498,
+      "unknown": 52
+    },
+    "bounded_interval_status": {
+      "necessary_pass": 26,
+      "fail": 498,
+      "unknown": 52
+    }
+  },
+  "D03_D04": {
+    "subject_profiles": "available",
+    "subject_peak_rows": 270,
+    "subject_comparison_sets_with_count_changes": 54,
+    "subject_paired_threshold_changes": 0,
+    "subject_group_rebuild_max_abs_error_Nm_kg": 3.469446951953614e-18,
+    "phase_resolution_rows": 186,
+    "near_limit_within_1_Nm": 0,
+    "max_peak_change_Nm": 0.0,
+    "threshold_changes": 0,
+    "D01_supported_joint_rows_rechecked": 16128,
+    "D01_phase_near_threshold_rows": 215,
+    "D01_phase_threshold_changes": 0,
+    "raw_unit_checks": {
+      "checked": 18
+    },
+    "raw_candidate_speed_strides": 3,
+    "raw_candidate_speed_subjects": 1,
+    "condition_values_with_accepted_data": {
+      "rampascent": 6,
+      "stairascent": 4,
+      "treadmill": 32
+    },
+    "external_speed_peak_records": 105,
+    "sturdy_quantitative_status": "access_limited",
+    "loaded_device_mass_calibration": "unidentified",
+    "matched_reference_speed": "unknown"
+  }
+}
