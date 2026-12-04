@@ -1,0 +1,7 @@
+file,rows,max_abs_numeric_delta,exact_numeric,status
+M01_segment_diagnostics.csv,69192,0.0,True,pass
+M01_critical_thresholds.csv,7068,0.0,True,pass
+M01_mass_sensitivity.csv,24800,0.0,True,pass
+M01_route_status.csv,576,0.0,True,pass
+M01_E07_regression.csv,12,0.0,True,pass
+M01_reference_waveforms.csv,8400,0.0,True,pass

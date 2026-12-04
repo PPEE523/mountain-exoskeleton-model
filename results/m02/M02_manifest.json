@@ -1,0 +1,102 @@
+{
+  "experiment_base": "e29ac0460ae9301969dc2aa71f55d07cda40b56e",
+  "specification_origin_main": "586cf8ac8b45d465432a15aa287bce8acfab2d80",
+  "execution_head": "e29ac0460ae9301969dc2aa71f55d07cda40b56e",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "settings": {
+    "limit_Nm": 120,
+    "phase_nodes": [
+      100,
+      200,
+      400
+    ],
+    "alpha_range": [
+      0.5,
+      1.5
+    ],
+    "dynamic_alpha": [
+      0.0,
+      0.5,
+      0.6,
+      0.7,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "battery_kg": 1.0,
+    "initial_soc": [
+      0.25,
+      1.0
+    ],
+    "reserve": [
+      0.0,
+      0.15
+    ],
+    "safe": true,
+    "budget": [
+      false,
+      true
+    ],
+    "drive": "non_regenerative",
+    "phase_offset_cycles": 0.0
+  },
+  "sha256_convention": "Git text normalized to LF; Camargo raw inputs and binary files as stored",
+  "input_sha256": {
+    "gait_coupling.py": "c14b7b1a14760b414eb91e911d43660fc682d5ca69de4ab380701477127868cc",
+    "coupled_model.py": "2d861655ba1da10af05bfa5a758c411f97b298b2fda52d00e3529c21757f88f9",
+    "model.py": "204bf294f07390cf35126b4015f191e31d052f307e893e013aa392de73413743",
+    "energy_accounting.py": "ca7a96053481f44a2207d6699e9f70285c897b58da6307b8facfbbb71ba4518e",
+    "exoskeleton_scenarios.json": "f861ad177a85ca1d9e9c2d2c9ef0f6a3315e28596f7dbb6733c24a83332c63de",
+    "docs/modeling/M02_reference_speed.md": "d5926772ce72dd3c2b9d8920d7017c5106cf2c8c0bbd5040b83b63035895730a",
+    "experiments/m01_joint_diagnosis.py": "89ae3e841fc4740ffe31890bb8f203870d4638e025e3427f5f4799c603bd755c",
+    "experiments/m02_reference_speed.py": "4b0512e72db7f5ddbcf4e30ae405a6b76c8b1f359fbcc1b833b29589f7bf3e2f",
+    "experiments/m02_speed_evidence.py": "81a9ae7aa8997ca39edfd54514c0c440015551fe8a3cf6c5013e607ecb49fe11",
+    "tests/test_m02_reference_speed.py": "f3c1bdd540506cea0623dd63635fb110e96b6bcb65dd0a4c09ceeeb962767a86",
+    "results/biomechanics/group_profiles.csv": "dd9c9602b9921c5025a612c9295bb657d268a5421f92dc2598a76345c41047e9",
+    "results/biomechanics/release_assets.json": "5c0b2ca41ed1c8f0874179c11d1fe1c3f3ba3ea8306ea153ac43481abb05ecb0",
+    "results/biomechanics/file_manifest.csv": "e25771b291204280d01061670c2bc86b8a801b09e99eaf89077dbfbe560368e1",
+    "results/m01/M01_segment_diagnostics.csv": "be7a5db2a64311a7a03c971e9ff8dd45d43c18138e2056f183c32cedaf731285",
+    "results/m01/M01_critical_thresholds.csv": "102159bf49ff5d6fee82d523561769910e73f72cd253193e538e7ff3a6ce3a10",
+    "results/m01/M01_mass_sensitivity.csv": "b12a61366c58b82880c5adeb0d7e046ac73feead78b0cf62d8d83eedc65a18c0",
+    "results/m01/M01_route_status.csv": "09537b60d23f1be54773dd31741c8105b5e08998bbbc4dbdff1262bc0b3e06e1",
+    "results/m01/M01_E07_regression.csv": "31c1c478157ce33c9208584178281002907558661ff936e2d7df421de96acf70",
+    "results/m01/M01_reference_waveforms.csv": "0a9e6dbe20d9ea6ac21be745fd567b52b54202ccf3fc7fd542f30bd73329cff9",
+    "results/m01/M01_manifest.json": "3342119f61eacd5d8249b001cc76fd401562742a894ae3fcc1c8b79eee5e0589",
+    "results/m01/sources/rsos2018_moment_peaks.csv": "15f0388642010e3cdd41eba1fb4ab2dcd9e19fd0cb218a41518e005946d4af10",
+    "results/experiments/E07_certificates.csv": "19962ffc190d0022962e30cfbf66ab023a722ebcae4c365a33ba91cc1a91a12f",
+    "results/biomechanics/subject_profiles.csv": "ddef29304266a5610d80ab89522741df42d27ea4b3b4a75e8c74c30111d02328",
+    "release/stride_qc.csv": "418fb020a26085ad5bb29c3ad932835568a292ff5ab07b3191438e4df5ba8db1",
+    "release/normalized_strides.npz": "7f9342a60e9bca4be1636b55683251e1bf87c90a2441b61abec575efbfeb877c",
+    "release/bundle_manifest.json": "db61be5764e14f89de5294c4d8cf137072f2d5ff396b8662017d3fcf1daef422"
+  },
+  "output_sha256": {
+    "coverage_policy_comparison.csv": "d6d5d24ecdbd9618b135895c80a5ea834b9f84c4e7404f36fbbcd985e6ad13ce",
+    "endpoint_anchor_audit.csv": "e48dc2fb3d527407e2ba339566905ab358d6d3525b66111dd12fda239c73a883",
+    "endpoint_masking_validation.csv": "5b36baa6b9346bd3e40f7063bb532c134994978286f03a04aa98e6790464cc13",
+    "logs/data_acquisition.txt": "ed577bac15e9fb8b659166c9be9ac98e417cef6cda8eea368c4bf06b561b7789",
+    "logs/experiment_run.txt": "b559dbf3c2c85cd687f35b8008f2baa3b62e95b280562905066c70526a2dbb0a",
+    "logs/frozen_integrity.txt": "10fe86309953dbcb9a90011070c3c67c294def6e4d166771ad4e361b292684b6",
+    "logs/historical_reproduction.txt": "b79eafe8710c628ba6e6bab2a6ecbed38bff281c6b2647978d746fff1fa84dc2",
+    "logs/unit_tests.txt": "76aeac67439836735b0a864f91fcb9b43f87648d7ef14e77cc828382368d7427",
+    "M01_P0_regression.csv": "fb5366a92e28e0358d18fd41aaaaca6ff0a5d5837551b0c72d13d9b702ac76e4",
+    "M02_report.md": "2ea254a29808d4ec2dd23fcbaf694275c43d64d61170c8406207abe3848e6ea0",
+    "M02_summary.json": "724dbe18d3e472abc5aac483b7f45b3e910503e06dfddc57b1f2bdfbcb38ec87",
+    "paired_stride_audit.csv": "0b260ca157e1007327be86ff37112f13dbf6034070e6e31164c8fb081a9414ec",
+    "raw_IK_receipt.csv": "ea2f4a3d72fffba34c00bf5c04609cbac5935f1f17cc65258b81aad56467c9b0",
+    "README.md": "8cecb52ac5a47a4aba118af3183359bb2e3fb906d6769b14fe4cecc26efb8cb9",
+    "robust_load_bounds.csv": "ff0cdb9389dda46c1b9dc0a950b5e6357a70e87189723f7480e9ca439d5d631e",
+    "speed_candidate_curves.csv": "167de6399d25b85e52be0026319b2825b53254611cb6f2ccac91605c606bd17d",
+    "speed_model_status.json": "aa2e3ebb17c766db068bd116a7b42d31916398bd17da67ca62f19d9d1b6b3e66",
+    "speed_model_validation.csv": "dd3142b52788328bac34b180e129a7d4a8b9501c48f84ad12ef148d420580a41",
+    "speed_model_validation_summary.csv": "a3a69d12534d9d7e1eb60e1ea651eb1f4bce50e9f0beafd11887a255a4886294",
+    "speed_peak_sensitivity.csv": "eed184f169d2fe6a61691e8868e774c494b7caa62863ccd82cdb4fc7e43321cc",
+    "speed_support.csv": "bba23c3be51053f5fa777afdf30c708ceaf7fe6ea4f7ef267f08f481efa50345",
+    "subject_completeness.csv": "aff88967bce5d66a81ebde88fbe7c35d8d505b063e074b0d59787139d0e1d271",
+    "targeted_dynamic.csv": "84aafa59c32d037aa3055fa45347bfb4727d95d5a804d24b3658b3f1b7c5c6dc",
+    "targeted_trajectory.csv": "3fbd2896a0e8b3f4f1bb13a5a6afd2b451aec994a2f043105df652800958d552"
+  }
+}

@@ -1,0 +1,7 @@
+baseline 24
+ramp 4
+phase_error 3
+sensitivity 16
+battery_grid 112
+battery_selection 4
+fleet 10

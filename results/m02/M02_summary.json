@@ -1,0 +1,118 @@
+{
+  "limit_Nm": 120,
+  "P0_status_counts": {
+    "boundary": 10,
+    "interpolation": 18,
+    "missing_phase": 2,
+    "unsupported": 1
+  },
+  "P1_status_counts": {
+    "boundary": 10,
+    "interpolation": 20,
+    "unsupported": 1
+  },
+  "P1_recovered": [
+    "S2.8",
+    "S3.8"
+  ],
+  "original_P0_replayed_tables": 6,
+  "endpoint_masking_rows": 1272,
+  "endpoint_native_change_count": 0,
+  "endpoint_dense_interval_changes": 86,
+  "endpoint_dense_feasibility_changes": 0,
+  "subject_completeness_rows": 360,
+  "speed": {
+    "status": "phase_scope_candidates_evaluated",
+    "original_IK_trials_expected": 1361,
+    "original_IK_trials_sha256_verified": 1361,
+    "original_conditions_sha256_verified": 1361,
+    "candidate_joint_strides": 4083,
+    "paired_accepted_unique_strides": 1361,
+    "exclusion_flags": {},
+    "phase_scope_results": {
+      "full_cycle_0_99": {
+        "status": "unknown_insufficient_matched_speed_support",
+        "paired_subjects": 17,
+        "paired_grades": [
+          5.2,
+          7.795,
+          9.207,
+          10.989,
+          12.416,
+          18.0
+        ],
+        "accepted_joint_strides": 417,
+        "joint_trial_aggregates": 417,
+        "supported_grade_joint_cells": 0,
+        "validated_grade_joint_cells": 0,
+        "LOSO_same_grade_subject_folds_evaluated": 0,
+        "LOSO_and_grade_subject_folds_evaluated": 0
+      },
+      "observed_phase_0_97_only": {
+        "status": "candidate_LOSO_evaluated",
+        "paired_subjects": 22,
+        "paired_grades": [
+          5.2,
+          7.795,
+          9.207,
+          10.989,
+          12.416,
+          18.0
+        ],
+        "accepted_joint_strides": 4083,
+        "joint_trial_aggregates": 4083,
+        "supported_grade_joint_cells": 18,
+        "validated_grade_joint_cells": 18,
+        "LOSO_same_grade_subject_folds_evaluated": 321,
+        "LOSO_and_grade_subject_folds_evaluated": 162
+      }
+    },
+    "legacy_reference_speed": "unknown",
+    "calibration_status": "observational_candidate_only",
+    "angular_velocity_paired": true,
+    "speed_corrected_power_computed": false,
+    "published_load_calibration": "unknown_Sturdy_full_text_not_available_in_M01",
+    "speed_QC": {
+      "allowed_m_s": [
+        0.3,
+        2.5
+      ],
+      "max_cross_track_ratio": 0.2,
+      "max_pelvis_rise_angle_difference_deg": 8.0,
+      "angular_velocity_recheck_atol_rad_s": 5e-05
+    },
+    "support_rule": {
+      "min_trials_per_subject": 3,
+      "min_speed_span_m_s": 0.1,
+      "simultaneous_subject_overlap": 5,
+      "min_contiguous_overlap_m_s": 0.02,
+      "phase_smoothing": 0.25
+    }
+  },
+  "robust_rows": 1240,
+  "robust_solver_status": {
+    "solved": 1160,
+    "unknown_reference": 80
+  },
+  "robust_fixed_pass": 310,
+  "robust_adaptive_pass": 310,
+  "dynamic_rows": 238,
+  "dynamic_active": 224,
+  "dynamic_active_events": {
+    "arrival": 56,
+    "reserve": 4,
+    "reserve+arrival": 4,
+    "torque_infeasible": 128,
+    "budget_reference_unavailable": 32
+  },
+  "dynamic_alpha_0_5_events": {
+    "arrival": 28,
+    "reserve": 2,
+    "reserve+arrival": 2
+  },
+  "dynamic_alpha_1_events": {
+    "torque_infeasible": 32
+  },
+  "dynamic_full_task_N": 60,
+  "dynamic_full_task_P": 60
+}

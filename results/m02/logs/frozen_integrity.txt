@@ -1,0 +1,4 @@
+Experiment base e29ac0460ae9301969dc2aa71f55d07cda40b56e
+PASS: No tracked differences outside the M02 specification, code, tests and results.
+PASS: All 26 M01 output hashes match the signed-off manifest.
+PASS: The M02 specification matches the main-branch source blob.
