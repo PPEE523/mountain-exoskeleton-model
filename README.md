@@ -1,5 +1,21 @@
 # 山地景区助行外骨骼建模与复现
 
+## M03 多关节独立助力实验
+
+本分支从 M02 提交 `7c1b3bf` 开始实现 M03；原 V2.0 核心模型、M01/M02 和冻结实验保持原样。新增模块同时计算逐关节力矩、共享双侧功率和硬件质量，结果见 [M03 报告](results/m03/M03_report.md)、[机器摘要](results/m03/M03_summary.json) 与 [图件](results/m03/figures)。新增硬件、负重系数和助力模板均有明确假设范围，静态通过不等于实际设备安全或全程节能。
+
+```bash
+python -m pip install -r requirements.txt -r requirements-data.txt
+python experiments/m03_multijoint.py --stage all
+python experiments/m03_audit.py --numerics
+python experiments/m03_figures.py
+python -m unittest discover -s tests -v
+python reproduce.py --check
+python experiments/m03_audit.py
+```
+
+可用 `--stage regression/static/sensitivity/dynamic` 分阶段重算；敏感性和动态阶段读取静态阶段表格。M03 求解使用仓库内平均参考曲线即可，原始数据依赖测试仍需先准备数据缓存。求解器在 `experiments/m03_solver.py`，新控制器使用按分钟更新的 L1 幅值投影，无再生、无电量前瞻。原 M02 的电量前瞻仍由未改动的 V2.0 接口单独复核。全过程没有修改 Google 文档。
+
 从 [V2.0 项目整合说明](docs/项目整合_V2.0.md) 查版本、验证和复现入口，从 [统一能量模型](THEORY_ENERGY_MODEL.md) 查正负功、电池和人体代谢定义。V1.0 的模型推导与接口保存在 [中文论文初稿](docs/山地景区助行外骨骼_中文论文初稿.md) 和 [理论验收](docs/理论建模_V1.0_验收.md)。
 
 ## 冻结版实验与论文图

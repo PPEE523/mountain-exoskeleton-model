@@ -1,0 +1,97 @@
+{
+  "baseline_commit": "7c1b3bfc50d694dce981d03d4552476e7413dc47",
+  "spec_commit": "d6caef0a47844586b6750075231a39110f1b9bff",
+  "phase_nodes": 100,
+  "limit_Nm": 120.0,
+  "table_rows": {
+    "M02_dynamic_regression": 64,
+    "break_even": 35496,
+    "dynamic_selection": 6,
+    "electrical_sensitivity": 54,
+    "feasibility_frontier": 9792,
+    "hardware_bounds": 63240,
+    "ideal_power_bounds": 63240,
+    "layout_lp": 101184,
+    "legacy_shared_equivalence": 336,
+    "matched_controls": 30,
+    "nominal_phase_search": 4968,
+    "numerical_convergence": 12,
+    "phase_grid_audit": 108,
+    "phase_margin_sensitivity": 1134,
+    "phase_route_summary": 552,
+    "robust_layout_summary": 9792,
+    "shared_vs_independent": 648,
+    "targeted_dynamic": 144,
+    "targeted_trajectories": 2727,
+    "upgraded_power_sensitivity": 102
+  },
+  "hardware_status": {
+    "peak_pass": 50858,
+    "peak_fail": 8302,
+    "unknown_reference": 4080
+  },
+  "ideal_status": {
+    "pass": 50856,
+    "peak_fail": 8302,
+    "unknown_reference": 4080,
+    "power_fail": 2
+  },
+  "fixed_template_status": {
+    "feasible": 63018,
+    "infeasible": 16878,
+    "excluded_peak_fail": 14752,
+    "unknown_reference": 6528,
+    "excluded_power_fail": 8
+  },
+  "lp_executed": 79896,
+  "minimax_solved": 79896,
+  "max_minimax_objective_delta": 2.842170943040401e-14,
+  "max_postsolve_constraint_violation": 0.0,
+  "route_status": {
+    "static_pass": 1648,
+    "fail": 6280,
+    "unknown": 1864
+  },
+  "route_status_nominal_by_user": {
+    "T": {
+      "fail": 108,
+      "static_pass": 168,
+      "unknown": 336
+    },
+    "R": {
+      "fail": 502,
+      "static_pass": 38,
+      "unknown": 72
+    }
+  },
+  "robust_route_status_by_user": {
+    "T": {
+      "fail": 460,
+      "static_pass": 48,
+      "unknown": 104
+    },
+    "R": {
+      "fail": 612
+    }
+  },
+  "dynamic_events": {
+    "arrival": 81,
+    "reserve": 11,
+    "phase_stress_rejected": 46,
+    "fatigue": 6
+  },
+  "dynamic_new_events": {
+    "arrival": 38,
+    "reserve": 6,
+    "phase_stress_rejected": 46,
+    "fatigue": 6
+  },
+  "dynamic_matched_N": 81,
+  "dynamic_matched_P": 43,
+  "dynamic_matched_P_metabolic_counterfactual": 81,
+  "max_energy_balance_error_Wh": 2.7711166694643907e-13,
+  "max_executed_peak_Nm": 120.0,
+  "frozen_integrity": "pass",
+  "full_integrated_72000_rerun": false,
+  "scope": "fixed reference; assumed hardware/load rectangle; sampled phase only; conditional prototype"
+}

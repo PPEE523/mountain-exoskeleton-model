@@ -1,0 +1,119 @@
+{
+  "baseline_commit": "7c1b3bfc50d694dce981d03d4552476e7413dc47",
+  "spec_commit": "d6caef0a47844586b6750075231a39110f1b9bff",
+  "joint_limit_per_side_Nm": 120,
+  "phase_nodes": 100,
+  "reference_policies": [
+    "P0",
+    "P1"
+  ],
+  "speed_m_s": 1.0,
+  "bout_minutes": 30.0,
+  "rest_minutes": 5.0,
+  "battery_mass_kg": [
+    1,
+    2.5,
+    4
+  ],
+  "hardware_increment_bilateral_kg": [
+    0,
+    1.2,
+    2.4,
+    3.6
+  ],
+  "ankle_peak_Nm": [
+    30,
+    54,
+    75,
+    90
+  ],
+  "hip_knee_peak_Nm": 30,
+  "additional_mass_scope": "hypothetical; zero increment is ideal bound only; original 4.5kg includes original actuators",
+  "layout_comparison_scope": "same original 4.5kg frame assumed; added ankle increments explicitly counted",
+  "rated_shared_positive_power_W_kg": 0.4,
+  "negative_power_cap": "unbounded legacy assumption",
+  "load_coefficients_nominal": [
+    0.5,
+    1,
+    1.5
+  ],
+  "robust_load_rectangle": [
+    0.5,
+    1.5
+  ],
+  "common_phase_error_cycles": [
+    -0.05,
+    0,
+    0.05
+  ],
+  "phase_error_sensitivity_cycles": [
+    -0.085,
+    0,
+    0.085
+  ],
+  "nominal_phase_search_cycles": [
+    -0.05,
+    0,
+    0.05
+  ],
+  "phase_search_scope": "representative designs; per-segment exhaustive finite grid, no global optimum",
+  "engineering_margin_stress_Nm": [
+    0,
+    5,
+    10
+  ],
+  "templates": [
+    "positive_work",
+    "full_signed_demand_diagnostic"
+  ],
+  "direction_scope": "signed bidirectional torque permitted mathematically; hardware direction envelope unavailable",
+  "metabolic_gain": 2,
+  "negative_work_cost": 1,
+  "residual_phase_penalty": 0,
+  "idle_W": 5,
+  "additional_idle_sensitivity_W": [
+    0,
+    2,
+    5
+  ],
+  "efficiency": [
+    0.55,
+    0.625,
+    0.7
+  ],
+  "regeneration": false,
+  "new_controller": "sample-hold unit-weight L1 amplitude projection onto robust linear constraints",
+  "new_controller_energy_lookahead": false,
+  "control_minutes": 1.0,
+  "dynamic_scenarios_per_candidate": 12,
+  "dynamic_initial_soc": [
+    0.25,
+    1
+  ],
+  "dynamic_reserve": [
+    0,
+    0.15
+  ],
+  "dynamic_actual_common_error_cycles": [
+    -0.05,
+    0,
+    0.05
+  ],
+  "unknown_policy": "preserved; no full route approval if reference missing",
+  "lp_solver": "scipy.optimize.linprog highs",
+  "primal_dual_tolerance": 1e-08,
+  "postsolve_tolerance": 1e-07,
+  "source_receipts": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9556303/",
+      "doi": "10.1038/s41586-022-05191-1",
+      "verified": "2026-12-04",
+      "data": "54 Nm peak at 1.5 m/s; 1.2 kg per ankle; separate 0.3 kg battery",
+      "use": "54Nm/2.4kg reference only, not incremental component qualification; source battery not added to modeled battery"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936256/",
+      "use": "multi-joint comparison motivation from supplied modeling specification; current web page access returned challenge; no numerical benefit transferred"
+    }
+  ]
+}

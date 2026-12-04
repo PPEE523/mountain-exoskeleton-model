@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "regression",
+    "command": "python experiments/m03_multijoint.py --stage regression",
+    "exit_code": 0
+  },
+  {
+    "stage": "static",
+    "command": "python experiments/m03_multijoint.py --stage static",
+    "exit_code": 0
+  },
+  {
+    "stage": "sensitivity",
+    "command": "python experiments/m03_multijoint.py --stage sensitivity",
+    "exit_code": 0
+  },
+  {
+    "stage": "dynamic",
+    "command": "python experiments/m03_multijoint.py --stage dynamic",
+    "exit_code": 0
+  },
+  {
+    "stage": "numerics",
+    "command": "python experiments/m03_audit.py --numerics",
+    "exit_code": 0
+  },
+  {
+    "stage": "figures",
+    "command": "python experiments/m03_figures.py",
+    "exit_code": 0
+  },
+  {
+    "stage": "unit_tests",
+    "command": "python -m unittest discover -s tests -v",
+    "exit_code": 0
+  },
+  {
+    "stage": "historical_reproduction",
+    "command": "python reproduce.py --check",
+    "exit_code": 0
+  }
+]

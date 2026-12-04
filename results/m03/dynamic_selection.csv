@@ -1,0 +1,7 @@
+user,route,full_route_static_survivors,selected_new,status
+T,S1,144,6,selected
+T,S2,0,0,no_new_full_route_candidate
+T,S3,0,0,no_new_full_route_candidate
+R,S1,22,2,selected
+R,S2,0,0,no_new_full_route_candidate
+R,S3,0,0,no_new_full_route_candidate

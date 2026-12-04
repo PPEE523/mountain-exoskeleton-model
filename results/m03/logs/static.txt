@@ -1,0 +1,5 @@
+D31/D32 P0 T complete: {'feasible': 19226, 'infeasible': 3110, 'excluded_peak_fail': 512, 'unknown_reference': 2448}, 105.0s
+D31/D32 P0 R complete: {'feasible': 30930, 'infeasible': 8054, 'excluded_peak_fail': 6712, 'unknown_reference': 4896}, 185.2s
+D31/D32 P1 T complete: {'feasible': 51224, 'infeasible': 11652, 'excluded_peak_fail': 7300, 'unknown_reference': 5712}, 309.0s
+D31/D32 P1 R complete: {'feasible': 63018, 'infeasible': 16878, 'excluded_peak_fail': 14752, 'unknown_reference': 6528, 'excluded_power_fail': 8}, 391.3s
+Static route statuses Counter({'fail': 6280, 'unknown': 1864, 'static_pass': 1648})
