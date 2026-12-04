@@ -1,0 +1,26 @@
+{
+  "base": "ca350541d475bad4142a9d6878d0247fad0de1d7",
+  "spec": "aeda7555df20f635a2f3da32133b3aa5f4ea093a",
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "quick": false,
+  "wall_seconds": 217.12467879999895,
+  "group_profile_sha256": "dd9c9602b9921c5025a612c9295bb657d268a5421f92dc2598a76345c41047e9",
+  "result": {
+    "baseline": {
+      "cases": 144,
+      "passed": 144
+    },
+    "static_rows": 44640,
+    "dynamic_rows": 2520,
+    "dynamic_events": {
+      "arrival": 510,
+      "reserve": 108,
+      "exposure_stress_rejected": 570,
+      "template_or_peak": 1280,
+      "fatigue": 52
+    },
+    "dense_audits": 1332
+  }
+}
