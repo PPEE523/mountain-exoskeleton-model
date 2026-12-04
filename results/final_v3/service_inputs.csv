@@ -1,0 +1,6 @@
+scope,role,duration_h,charge_Wh,additional_scope,admissible,ascent_case,ascent_draw,additional_hours,additional_Wh
+low,T,2.5,45.0,complete hypothetical rental,False,,,,
+external_base,T,3.0,58.5,complete hypothetical rental,False,,,,
+high,T,3.5,80.0,complete hypothetical rental,False,,,,
+external_base,R,2.0,25.0,complete hypothetical response,False,,,,
+ascent_extension,T,2.9966666666666666,57.87953293431737,"assumed descent, rest and handover; unknown safety and benefit",False,157,0,2.08,34.0
