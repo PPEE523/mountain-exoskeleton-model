@@ -1,1 +1,12 @@
 *.csv text eol=lf
+results/final_v3/** text=auto eol=lf
+figures/final_v3/** text=auto eol=lf
+docs/final/*.md text eol=lf
+docs/modeling/V3_FINAL_M04_M08_TASKBOOK.md text eol=lf
+experiments/final_v3.py text eol=lf
+experiments/v3_*.py text eol=lf
+tests/test_final_v3.py text eol=lf
+requirements-final-v3.txt text eol=lf
+output/pdf/*.pdf binary
+figures/final_v3/*.pdf binary
+results/final_v3/legacy_regression/figures/*.pdf binary

@@ -1,5 +1,24 @@
 # 山地景区助行外骨骼建模与复现
 
+## V3.0-rc1 决赛研究候选版
+
+[发布报告](docs/final/FINAL_RELEASE_REPORT.md) · [英文论文源码](docs/final/FINAL_PAPER_DRAFT.md) · [英文 PDF](output/pdf/FINAL_PAPER_DRAFT.pdf) · [结果与复算清单](results/final_v3/) · [正式图件](figures/final_v3/)
+
+```bash
+python -m pip install -r requirements-final-v3.txt
+python -m unittest discover -s tests -v
+python reproduce.py --check
+python experiments/final_v3.py --stage all --resume
+python experiments/v3_finalist_risk.py
+python experiments/v3_audit.py
+python experiments/v3_report.py
+python experiments/v3_paper_pdf.py
+```
+
+全量实验以 Python 3.12.4 运行。`MOUNTAIN_V3_OUTPUT` 可将快速检查结果另存，避免覆盖正式表。发布包中的逐试验数据以 `.csv.gz` 保存，复算程序输出等价的未压缩 CSV。历史复算独立存放在 `results/final_v3/legacy_regression/`。个体留一验证需要 [Camargo 处理数据发布包](https://github.com/PPEE523/mountain-exoskeleton-model/releases/tag/biomechanics-data-v1)，原始数据检查入口见 [数据说明](data/biomechanics/README.txt)。
+
+当前计算支持游客 S1 条件性方案。救援和完整租赁的运营证据门槛仍未达到，维持传统救援和零采购基准。论文与发布候选等待团队学术终审。
+
 ## M03 多关节独立助力实验
 
 本分支从 M02 提交 `7c1b3bf` 开始实现 M03；原 V2.0 核心模型、M01/M02 和冻结实验保持原样。新增模块同时计算逐关节力矩、共享双侧功率和硬件质量，结果见 [M03 报告](results/m03/M03_report.md)、[机器摘要](results/m03/M03_summary.json) 与 [图件](results/m03/figures)。新增硬件、负重系数和助力模板均有明确假设范围，静态通过不等于实际设备安全或全程节能。

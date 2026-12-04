@@ -1,0 +1,1 @@
+PASS. Protected paths unchanged from ca350541d475bad4142a9d6878d0247fad0de1d7.

@@ -1,0 +1,148 @@
+{
+  "base": "ca350541d475bad4142a9d6878d0247fad0de1d7",
+  "spec": "aeda7555df20f635a2f3da32133b3aa5f4ea093a",
+  "stage_outputs": {
+    "m04": {
+      "baseline": {
+        "cases": 144,
+        "passed": 144
+      },
+      "static_rows": 44640,
+      "dynamic_rows": 2520,
+      "dynamic_events": {
+        "arrival": 510,
+        "reserve": 108,
+        "exposure_stress_rejected": 570,
+        "template_or_peak": 1280,
+        "fatigue": 52
+      },
+      "dense_audits": 1332
+    },
+    "m05": {
+      "optimistic_bound_rows": 648,
+      "sustainable_ascent_rows": 816,
+      "screened": 6552,
+      "policies": 100,
+      "confirmation": 32,
+      "pareto": 11
+    },
+    "m06": {
+      "seed": 20261201,
+      "policy_cell_count": 144,
+      "trials": 144000,
+      "positive_distance_trials": 72758,
+      "per_policy": 72000,
+      "target_per_cell": 1000
+    },
+    "m07": {
+      "operational_device_candidates": 0,
+      "decision": "no unconditional procurement or dispatch",
+      "conventional_rescue": "retain existing conventional response",
+      "conditional_rescue_minimum": {
+        "devices": 6,
+        "spare_packs": 0,
+        "chargers": 1,
+        "annual_cost_CNY": 41446.38888888889,
+        "shortage_day_fraction": 0.0,
+        "availability": 0.9888888888888889,
+        "conditional_logistics_pass": true,
+        "operational_approval": false
+      },
+      "cost_source": "configs/experiments_v2.json; assumptions",
+      "unavailable_inputs": [
+        "continuous hardware envelope",
+        "descent safety",
+        "full-service benefit and risk",
+        "observed demand and supplier quotations"
+      ],
+      "fleet_rows": 444
+    }
+  },
+  "selected": {
+    "user": "T",
+    "route": "S1",
+    "screened": "1092",
+    "static_pass": "104",
+    "shortlisted": "10",
+    "dynamic_full_task": "66",
+    "joint_candidate": "157",
+    "joint_mean_human_Wh": "492.50610000327447",
+    "hierarchical_candidate": "229",
+    "hierarchical_mean_human_Wh": "493.87152211396887",
+    "original_reference_status": "no_sampled_feasible_reference",
+    "conditional_reference_status": "full_task_reference"
+  },
+  "finalist_risk_example": {
+    "E": {
+      "user": "T",
+      "route": "S1",
+      "candidate": "157",
+      "phase_rms": "0.03",
+      "reserve": "0.15",
+      "diagnostic": "False",
+      "n": "1000",
+      "arrivals": "575",
+      "positive_distance": "753",
+      "risk": "E",
+      "event_count": "0",
+      "unknown_count": "184",
+      "known_trials": "816",
+      "identified_probability": "",
+      "identification_low": "0.0",
+      "identification_high": "0.184",
+      "known_only_wilson_low": "0.0",
+      "known_only_wilson_high": "0.0046856118086778436",
+      "expected_loss": "",
+      "mean_known_event_severity": ""
+    },
+    "G": {
+      "user": "T",
+      "route": "S1",
+      "candidate": "157",
+      "phase_rms": "0.03",
+      "reserve": "0.15",
+      "diagnostic": "False",
+      "n": "1000",
+      "arrivals": "575",
+      "positive_distance": "753",
+      "risk": "G",
+      "event_count": "272",
+      "unknown_count": "184",
+      "known_trials": "816",
+      "identified_probability": "",
+      "identification_low": "0.272",
+      "identification_high": "0.456",
+      "known_only_wilson_low": "0.30183646002669534",
+      "known_only_wilson_high": "0.366392077242864",
+      "expected_loss": "",
+      "mean_known_event_severity": "0.017572938118798374"
+    },
+    "J": {
+      "user": "T",
+      "route": "S1",
+      "candidate": "157",
+      "phase_rms": "0.03",
+      "reserve": "0.15",
+      "diagnostic": "False",
+      "n": "1000",
+      "arrivals": "575",
+      "positive_distance": "753",
+      "risk": "J",
+      "event_count": "0",
+      "unknown_count": "184",
+      "known_trials": "816",
+      "identified_probability": "",
+      "identification_low": "0.0",
+      "identification_high": "0.184",
+      "known_only_wilson_low": "0.0",
+      "known_only_wilson_high": "0.0046856118086778436",
+      "expected_loss": "",
+      "mean_known_event_severity": ""
+    }
+  },
+  "matched_confirmation": 32,
+  "extra_human_energy_Wh": [
+    3.728549794638525,
+    28.346937744365505
+  ]
+}

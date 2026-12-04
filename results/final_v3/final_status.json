@@ -1,0 +1,33 @@
+{
+  "candidate": "V3.0-rc1",
+  "source_baseline": "ca350541d475bad4142a9d6878d0247fad0de1d7",
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "reason": "frozen paths and selected numerical regressions checked"
+    },
+    "B": {
+      "status": "CONDITIONAL",
+      "reason": "finite gait phase evidence and no continuous duty hardware validation"
+    },
+    "C": {
+      "status": "CONDITIONAL",
+      "reason": "four modeled answers; incomplete route or exposure coverage remains explicit"
+    },
+    "D": {
+      "status": "PASS",
+      "reason": "historical, reference and finalist scoped trials present"
+    },
+    "E": {
+      "status": "CONDITIONAL",
+      "reason": "rendered and page counted; team academic review pending"
+    }
+  },
+  "raw_trials": {
+    "risk_trials": 144000,
+    "finalist_risk_trials": 12000
+  },
+  "legacy_trials": 72000,
+  "historical_cells": 72,
+  "conditional_operating_decision": "no unconditional procurement or dispatch"
+}

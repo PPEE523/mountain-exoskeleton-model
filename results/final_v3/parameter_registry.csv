@@ -1,0 +1,20 @@
+parameter,value,unit,source
+body_mass,65/75,kg,problem statement
+payload,2/18,kg,problem statement
+frame_mass,4.5,kg,problem statement
+energy_density,180,Wh/kg,problem statement
+torque_limit,120,N m per side,problem statement
+eta,.55–.70,ratio,problem statement
+braking_cost,0/.1/.3,electrical/mechanical W,exploratory
+cap,.4/.6/.8,W/kg bilateral,model basis and hypothetical upgrades
+alpha_L and alpha_e,.5–1.5,ratio,assumed independent uncertainty
+beta,1.5–2.5,W/W,scenario range
+idle,5/7/10,W,engineering scenario
+initial SOC,.05–1,ratio,Monte Carlo scenario
+fatigue recovery,.02–.1,1/min,scenario
+beta fatigue exponential,1.5,ratio,model assumption
+reserve,0/.15,ratio,dispatch scenario
+phase RMS,.03/.085/.15,cycles,wrapped normal scenario
+fatigue accumulation,.004–.012,1/min,scenario around problem baseline .008
+stair cost,0/.1/.2,ratio,exploratory
+charger,65,W,operating assumption
