@@ -1,0 +1,7 @@
+user,route,screened,static_pass,shortlisted,dynamic_full_task,joint_candidate,joint_mean_human_Wh,hierarchical_candidate,hierarchical_mean_human_Wh,original_reference_status,conditional_reference_status
+T,S1,1092,104,10,66,157,492.50610000327447,229,493.87152211396887,no_sampled_feasible_reference,full_task_reference
+T,S2,1092,0,0,0,,,,,no_sampled_feasible_reference,no_feasible_reference_battery
+T,S3,1092,0,0,0,,,,,no_sampled_feasible_reference,no_feasible_reference_battery
+R,S1,1092,0,0,0,,,,,no_sampled_feasible_reference,no_feasible_reference_battery
+R,S2,1092,0,0,0,,,,,no_sampled_feasible_reference,no_feasible_reference_battery
+R,S3,1092,0,0,0,,,,,no_sampled_feasible_reference,no_feasible_reference_battery
