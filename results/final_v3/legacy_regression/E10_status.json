@@ -1,0 +1,31 @@
+{
+  "status": "physical_coupling_blocked;conditional_logistics_scenarios_computed",
+  "Service_from_trip_admissible_count": 0,
+  "externally_assumed_visitor_service": {
+    "hours": 3.0,
+    "replenish_Wh": 58.5,
+    "discharged_Wh": 58.5,
+    "human_benefit_Wh": 0.0,
+    "risk": 0.0
+  },
+  "externally_assumed_rescue_service": {
+    "hours": 2.0,
+    "replenish_Wh": 25.0,
+    "discharged_Wh": 25.0,
+    "human_benefit_Wh": null,
+    "risk": 0.0
+  },
+  "conditional_minimum_cost_rescue": {
+    "devices": 6,
+    "spare_packs": 0,
+    "chargers": 1
+  },
+  "conditional_logistics_selection": "feasible",
+  "unmet_inputs": [
+    "safe complete gait-model trip",
+    "full rental measured energy/time",
+    "real arrival timestamps and rescue concurrency",
+    "actual cost data"
+  ],
+  "note": "A logistics-feasible pool is not a physically validated dispatch recommendation. No current route is certified for this frozen layout."
+}

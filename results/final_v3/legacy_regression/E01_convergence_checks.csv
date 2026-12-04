@@ -1,0 +1,7 @@
+axis,user,route,mode,soc,relative_ascent_change,relative_human_energy_change,peak_change_Nm,event_stable,pass_proposed_tolerance
+rtol,T,S1,D,1.0,0.0,3.605207047053697e-13,0.0,True,True
+rtol,R,S2,C,1.0,1.1567806915537945e-12,5.842946701069169e-13,0.0,True,True
+rtol,T,S1,C,0.05,0.0,4.5416447737015565e-13,0.0,True,True
+phase_nodes,T,S1,D,1.0,0.0,2.5893097225284853e-06,0.0,True,True
+phase_nodes,R,S2,D,1.0,9.28408127580449e-07,2.550604182458316e-07,0.0,True,True
+control_minutes,T,E01_supported_segment,C,0.21,1.0168789005086114e-14,1.3878987685433695e-15,0.0,True,True

@@ -1,0 +1,18 @@
+{
+  "base": "ca350541d475bad4142a9d6878d0247fad0de1d7",
+  "spec": "aeda7555df20f635a2f3da32133b3aa5f4ea093a",
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "quick": false,
+  "wall_seconds": 365.8751451999997,
+  "group_profile_sha256": "dd9c9602b9921c5025a612c9295bb657d268a5421f92dc2598a76345c41047e9",
+  "result": {
+    "seed": 20261201,
+    "policy_cell_count": 144,
+    "trials": 144000,
+    "positive_distance_trials": 72758,
+    "per_policy": 72000,
+    "target_per_cell": 1000
+  }
+}

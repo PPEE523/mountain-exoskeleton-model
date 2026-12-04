@@ -1,0 +1,13 @@
+user,route,soc,candidates,rule,minimum_mass,minimum_demand_Nm,actual_reference_interface_checks,reference_status
+T,S1,0.25,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,123.40823007885977,7,boundary
+T,S1,1.0,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,123.40823007885977,7,boundary
+T,S2,0.25,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,123.40823007885977,7,boundary
+T,S2,1.0,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,123.40823007885977,7,boundary
+T,S3,0.25,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,126.11682870054301,7,interpolation
+T,S3,1.0,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,126.11682870054301,7,interpolation
+R,S1,0.25,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,167.66497465886465,7,boundary
+R,S1,1.0,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,167.66497465886465,7,boundary
+R,S2,0.25,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,167.66497465886465,7,boundary
+R,S2,1.0,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,167.66497465886465,7,boundary
+R,S3,0.25,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,171.344932786255,7,interpolation
+R,S3,1.0,6048,ankle_basis_is_zero_and_minimum_mass_demand_exceeds_120_Nm,1,171.344932786255,7,interpolation

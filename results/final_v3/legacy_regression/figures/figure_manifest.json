@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "stem": "Fig01_terrain_profiles",
+    "caption_zh": "三条合成上行路线的真实配置剖面。背景区分边界近似与未覆盖路段；横轴为沿坡距离。",
+    "evidence_status": "computed",
+    "inputs": [
+      "exoskeleton_scenarios.json",
+      "results/biomechanics/route_data_coverage.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "exoskeleton_scenarios.json": "16eeb67348af82da118f7b9a16020aa3b56e8dafdddfc9a6f82b503339d5ac61",
+      "results/biomechanics/route_data_coverage.csv": "57aac94ae563042b28fc8ee27b66e7c6144c1bbadbbb9fbcc262602a13eadb56"
+    }
+  },
+  {
+    "id": 2,
+    "stem": "Fig02_metabolic_evidence",
+    "caption_zh": "代谢文献核对。a 为不同速度协议下的结构比较，不作配对误差验证；b 为已参与选定 beta 的标定一致性；c 为独立踝部研究的系数迁移检查。SE、SD 含义分别保留。",
+    "evidence_status": "literature_comparison_with_protocol_limits",
+    "inputs": [
+      "results/final_v3/legacy_regression/E02_model_comparison.csv",
+      "results/final_v3/legacy_regression/E02_assistance_literature.csv",
+      "data/literature/minetti_uphill.csv",
+      "data/literature/source_notes.txt"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E02_model_comparison.csv": "82ddfa05d2ac81b19c52ea1afa2393ffd0cff2d77dbc5ebd139d0f30b6c322d1",
+      "results/final_v3/legacy_regression/E02_assistance_literature.csv": "59261caffc5db5d4a1bad455fd968d18e09b56f939ab45fd3c5fc5c3474c21b7",
+      "data/literature/minetti_uphill.csv": "3ba7f25fd98428ca9436e581201d21ce69ae05dc1cfb5b3248e2ffb861a47e61",
+      "data/literature/source_notes.txt": "dfb8e0f3cbee471823662c92d1f7f69172cbf1d06316d38fa16e843933e1ac80"
+    }
+  },
+  {
+    "id": 3,
+    "stem": "Fig03_break_even_assistance",
+    "caption_zh": "历史平均功率模型的瞬时穿戴收支阈值，固定 1 m/s 和初始疲劳。超过比例 1 表示额定平均功率不足；比例低于 1 仍需检查关节约束。",
+    "evidence_status": "historical_model_analytic_diagnostic",
+    "inputs": [
+      "results/final_v3/legacy_regression/E02_break_even.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E02_break_even.csv": "2798fc3255b5298c0e29487ec9e961ebf1b38ab063aec073515463f200bc20d7"
+    }
+  },
+  {
+    "id": 4,
+    "stem": "Fig04_state_trajectories",
+    "caption_zh": "分相位诊断模型的实际积分轨迹：到达、疲劳停止和低电断电示例。灰区为休息。本图未强制关节安全，不能解释为可部署任务轨迹。",
+    "evidence_status": "unsafe_diagnostic_not_dispatch",
+    "inputs": [
+      "results/final_v3/legacy_regression/E03_trajectories.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E03_trajectories.csv": "993dab39fc99a92713d4295e840cbe73937914f570b1f1b865e52eff457b5a5c"
+    }
+  },
+  {
+    "id": 5,
+    "stem": "Fig05_executed_ascent",
+    "caption_zh": "固定 3 km 任务的已执行爬升，不是统一的耐力上限。三角表示到达，零位叉号表示未出发；历史、分相位诊断、安全拒绝三种证据分列。重复路线耐力结果另存 E03_extended.csv。",
+    "evidence_status": "computed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E03_baseline.csv",
+      "results/final_v3/legacy_regression/E03_extended.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E03_baseline.csv": "a6aae9f59ad78afdda80a9da2752ac13494f3c51a9c69fae0354e30c13d59fe7",
+      "results/final_v3/legacy_regression/E03_extended.csv": "1946a17bdd3305b25ad9133331df500336e392cf4b421dc503a1451a2f6eb1fe"
+    }
+  },
+  {
+    "id": 6,
+    "stem": "Fig06_battery_stopping_map",
+    "caption_zh": "离散电池质量—SOC 网格。颜色表示实际终止事件，格内数字为爬升米数；SOC 轴为采样类别，不暗示连续边界。图中储备为零，正储备对照见风险表。",
+    "evidence_status": "computed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E03_battery_grid.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E03_battery_grid.csv": "9f5f03b9a1f9dabc9fb1fe9b82ec04341869184e9be06fa5470867de31c4cffb"
+    }
+  },
+  {
+    "id": 7,
+    "stem": "Fig07_joint_waveforms",
+    "caption_zh": "首段髋膝候选波形诊断。需求、拟议助力和拟议人体残余力矩按单侧显示，红虚线为正负 120 N·m。安全域为空时这些输出未被执行，踝关节曲线重合表示未提供踝助力。",
+    "evidence_status": "proposed_waveform_rejected_not_executed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E04_waveforms.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E04_waveforms.csv": "feee54dcd54614971c428f95b571bd5c585d47aa57779c5bf77f7d3316a9feb5"
+    }
+  },
+  {
+    "id": 8,
+    "stem": "Fig08_risk_intervals",
+    "caption_zh": "固定电池、控制与布局，代表性 S1 工况每组 1000 个共同随机样本，误差 RMS 为 8.5%。实心点为可识别概率及 Wilson 区间；未知风险只画区间，粗淡线为覆盖识别界。拒绝率和完成率同时报告。",
+    "evidence_status": "computed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E05_risk_summary.csv",
+      "configs/experiments_v2.json"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E05_risk_summary.csv": "c94549c50b89769274302610ed5933291a49256a4d395a8748b3d4c52c6d4c80",
+      "configs/experiments_v2.json": "fa0d0cb2443a0398627e044aa66e2c1165fd82e2d9fd491b41c4a00c0d04669b"
+    }
+  },
+  {
+    "id": 9,
+    "stem": "Fig09_risk_priority_map",
+    "caption_zh": "SOC 与负重缩放的有限情景优先级。每格使用 -8.5%、0、+8.5% 三个明确相位偏差，不解释为人口概率。关节安全优先，无法评估时保留未知；风险容许值及扫描另存配置与 E06_tolerance_scan.csv。",
+    "evidence_status": "computed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E06_priority_map.csv",
+      "results/final_v3/legacy_regression/E06_tolerance_scan.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E06_priority_map.csv": "74390d3233d627304a1614fc95a57494fe446ec000254af736de066f612be3e4",
+      "results/final_v3/legacy_regression/E06_tolerance_scan.csv": "f6c5d4c7067189c996618d65b7687517a865f383a5ddc87a6a1844064ca4e619"
+    }
+  },
+  {
+    "id": 10,
+    "stem": "Fig10_design_frontier_status",
+    "caption_zh": "新版没有安全可行前沿，左图给出不依赖反馈增益的踝关节排除证据。右图仅为历史平均功率三目标非支配集的二维投影，以星号表示；不能作为新版可部署前沿。",
+    "evidence_status": "infeasible_new_grid_with_historical_reference",
+    "inputs": [
+      "results/final_v3/legacy_regression/E07_certificates.csv",
+      "results/final_v3/legacy_regression/E08_historical_reference_frontier.csv",
+      "results/final_v3/legacy_regression/optimization/grid_T_S1_soc1.0.csv",
+      "results/final_v3/legacy_regression/optimization/grid_R_S1_soc1.0.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E07_certificates.csv": "19962ffc190d0022962e30cfbf66ab023a722ebcae4c365a33ba91cc1a91a12f",
+      "results/final_v3/legacy_regression/E08_historical_reference_frontier.csv": "73b59106b41af516daed737d8771a211dc42868a267e68a99df21dbc4dd58da6",
+      "results/final_v3/legacy_regression/optimization/grid_T_S1_soc1.0.csv": "23ac718105c67c4de9a6bb2221c91be5cd648f47f1dbfc2bd8d2187dc3535db6",
+      "results/final_v3/legacy_regression/optimization/grid_R_S1_soc1.0.csv": "44c552d6b0d5c72ece65b83c9dd9659e2a84bfafe628373b0e28a1dc3a0e5f2e"
+    }
+  },
+  {
+    "id": 11,
+    "stem": "Fig11_signed_sensitivity",
+    "caption_zh": "固定设计、零储备、8.5% RMS 的诊断模型参数秩关联。200 次成对重抽样保留方向和不确定性。相位使用绝对误差；这不是因果效应或方差贡献率，安全拒绝模型的不同观测口径另存风险表。",
+    "evidence_status": "exploratory_association_not_variance_decomposition",
+    "inputs": [
+      "results/final_v3/legacy_regression/E09_signed_sensitivity_intervals.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E09_signed_sensitivity_intervals.csv": "f78bfb22f9a71f1987e9cb588b62e016dc847b0322119f59d28b8a14c1dc6846"
+    }
+  },
+  {
+    "id": 12,
+    "stem": "Fig12_conditional_fleet_scenarios",
+    "caption_zh": "仅为外部完整服务输入下的事件调度情景：租赁 3 h、补电 58.5 Wh，需求日和成本均为显式假设；救援任务 2 h、25 Wh。物理任务安全接入仍无可行解，本图不构成实际投放或可出队承诺。",
+    "evidence_status": "conditional_logistics_not_deployment_recommendation",
+    "inputs": [
+      "results/final_v3/legacy_regression/E10_conditional_fleets.csv",
+      "results/final_v3/legacy_regression/E10_rescue_scenarios.csv",
+      "configs/experiments_v2.json"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E10_conditional_fleets.csv": "2445df9e5991e89da8b3278562e62a29a4b6f28f4731467991682201d66ed55e",
+      "results/final_v3/legacy_regression/E10_rescue_scenarios.csv": "134f005ac74d27e4775fc13cf9b12d972c6d1be63a9b4d5a99e0503062aa10f7",
+      "configs/experiments_v2.json": "fa0d0cb2443a0398627e044aa66e2c1165fd82e2d9fd491b41c4a00c0d04669b"
+    }
+  },
+  {
+    "id": "FigS01",
+    "stem": "FigS01_held_out_biomechanics",
+    "caption_zh": "受试者留出及受试者内地形条件留出误差。归一化力矩参考的验证，不是负重救援或穿戴外骨骼条件的外部验证。",
+    "evidence_status": "computed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E04_loso_extended.csv",
+      "results/final_v3/legacy_regression/E04_leave_condition_out.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E04_loso_extended.csv": "fbcbbed48ddadbf1c12b37919222575f45dfe3faf6b445dde25d3f14391e815e",
+      "results/final_v3/legacy_regression/E04_leave_condition_out.csv": "9aa1c132ad9c3caff3239400f4cbbf978d1a52c6e980176ac1a74c70aa200a1a"
+    }
+  },
+  {
+    "id": "FigS02",
+    "stem": "FigS02_numerical_convergence",
+    "caption_zh": "分别改变积分容差与相位节点。相位加密只是对既有曲线插值，不增加实测信息；细网格之间的通过标准与事件分类见 E01_convergence_checks.csv。",
+    "evidence_status": "computed",
+    "inputs": [
+      "results/final_v3/legacy_regression/E01_convergence.csv",
+      "results/final_v3/legacy_regression/E01_convergence_checks.csv"
+    ],
+    "model": "integrated-v2.0",
+    "configuration_base_commit": "0719207f25ea7234861024b172c6bc36285d6fc1",
+    "input_sha256": {
+      "results/final_v3/legacy_regression/E01_convergence.csv": "8cb27f249e4211c585f59beb3d13f9a0591cdb0008178a2c4b2fb916a6a948d8",
+      "results/final_v3/legacy_regression/E01_convergence_checks.csv": "874f2ca89ceac5df73cde39c30bf43d6bbd6b68cba696ea6c6fe99a19b8c53b6"
+    }
+  }
+]
