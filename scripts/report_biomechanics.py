@@ -11,11 +11,11 @@ RESULTS = ROOT / "results/biomechanics"
 
 
 def main():
-    processing = json.loads((RESULTS / "processing_report.json").read_text())
-    audit = json.loads((RESULTS / "audit_report.json").read_text())
-    with (RESULTS / "validation_loso.csv").open() as f:
+    processing = json.loads((RESULTS / "processing_report.json").read_text(encoding="utf-8"))
+    audit = json.loads((RESULTS / "audit_report.json").read_text(encoding="utf-8"))
+    with (RESULTS / "validation_loso.csv").open(encoding="utf-8", newline="") as f:
         validation = list(csv.DictReader(f))
-    with (RESULTS / "route_data_coverage.csv").open() as f:
+    with (RESULTS / "route_data_coverage.csv").open(encoding="utf-8", newline="") as f:
         coverage = list(csv.DictReader(f))
     modes = Counter(row["practical_mapping"] for row in coverage)
     lines = [
@@ -57,7 +57,7 @@ def main():
         "GitHub 主分支包含代码、说明、汇总表和图；逐步态数组、完整质量记录及受试者曲线在 Release 数据包中。",
         "下载：https://github.com/PPEE523/mountain-exoskeleton-model/releases/tag/biomechanics-data-v1",
         "在仓库根目录解压 biomechanics-data-v1.tar.gz 即可恢复上述完整处理数据。",
-        "原有七张论文结果表使用 experiments/historical_tables.py --check 独立核验。", ""]
+        "原有七张论文结果表使用 python -m experiments.historical_tables --check 独立核验。", ""]
     target = RESULTS / "数据交付说明.txt"
     target.write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))

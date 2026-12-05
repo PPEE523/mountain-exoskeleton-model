@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSUMPTIONS = json.loads((ROOT / "data/biomechanics/assumptions.json").read_text())
+ASSUMPTIONS = json.loads((ROOT / "data/biomechanics/assumptions.json").read_text(encoding="utf-8"))
 
 
 class JointReference:

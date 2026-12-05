@@ -80,7 +80,7 @@ def metadata(dataset="fcgm3chfff", version=2):
     path = DATA / "metadata" / f"{dataset}_v{version}_files.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     r = session().get(f"https://data.mendeley.com/public-api/datasets/{dataset}/files",
         params={"folder_id": "root", "version": version, "$start": 0, "$limit": 1000},
         headers={"Accept": "application/vnd.mendeley-public-dataset.1+json"}, timeout=40)

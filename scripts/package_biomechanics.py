@@ -23,8 +23,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT.parent / "deliverables")
     parser.add_argument("--version", default="biomechanics-data-v1")
     args = parser.parse_args()
-    audit = json.loads((RESULTS / "audit_report.json").read_text())
-    processing = json.loads((RESULTS / "processing_report.json").read_text())
+    audit = json.loads((RESULTS / "audit_report.json").read_text(encoding="utf-8"))
+    processing = json.loads((RESULTS / "processing_report.json").read_text(encoding="utf-8"))
     if audit["missing_count"] or audit["mismatched_count"] or processing["trial_errors"]:
         raise SystemExit("Resolve input/processing errors before packaging")
     files = [ROOT / "data/biomechanics/processed/normalized_strides.npz"]

@@ -18,7 +18,7 @@ def main():
         raise SystemExit("Expected indexes for all three official archives; run run_data_pipeline.py --download")
     metadata = {}
     for path in (DATA / "metadata").glob("*_v2_files.json"):
-        for file in json.loads(path.read_text()):
+        for file in json.loads(path.read_text(encoding="utf-8")):
             metadata[file["filename"]] = file
     rows, missing, bad = [], [], []
     subjects = set()
@@ -26,7 +26,7 @@ def main():
     for path in indexes:
         archive_name = path.name.removesuffix(".index.json")
         source = metadata[archive_name]
-        for entry in json.loads(path.read_text()):
+        for entry in json.loads(path.read_text(encoding="utf-8")):
             name = entry["name"]
             parts = name.split("/")
             if not (len(parts) == 5 and name.endswith(".mat") and

@@ -12,7 +12,7 @@ from camargo_tables import read_subjects, read_table
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/biomechanics"
 RESULTS = ROOT / "results/biomechanics"
-RULES = json.loads((DATA / "assumptions.json").read_text())
+RULES = json.loads((DATA / "assumptions.json").read_text(encoding="utf-8"))
 JOINTS = {"hip": "hip_flexion", "knee": "knee_angle", "ankle": "ankle_angle"}
 SIGNS = RULES["raw_to_output_sign"]
 PHASE = np.linspace(0, 1, RULES["phase_samples"])
