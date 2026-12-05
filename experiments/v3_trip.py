@@ -5,7 +5,8 @@ from math import exp, radians, sin, tan
 import numpy as np
 
 from experiments import m03_solver as legacy
-from experiments.v3_control import Controller, Envelope, basis, requirements
+from experiments.v3_control import (PHASE_GRIDS, Controller, Envelope, basis, raw_basis,
+                                    realized_phase, requirements, sample_grid)
 from model import common, config
 
 EPS = 1e-8
@@ -97,17 +98,25 @@ def schedule(segments, trip):
 
 class RouteModel:
     def __init__(self, reference, user, route, design, *, nominal=False, independent=False,
-                 errors=(-.05, 0., .05), margin=0., envelope=Envelope()):
+                 errors=(-.05, 0., .05), margin=0., envelope=Envelope(), dense=False):
         self.user, self.route, self.design = user, route, design
         self.segments = config['routes'][route]['segments']
         self.curves = [reference.segment(s['terrain'], s['slope_deg'], s['step_height_m'])[0]
                        for s in self.segments]
-        self.controllers = [None if c is None else Controller(c, s, user, design,
-                            corners=((1., 1.),) if nominal else legacy.CORNERS,
-                            errors=(0.,) if nominal else errors, independent=independent,
-                            margin=margin, envelope=envelope)
-                            for s, c in zip(self.segments, self.curves, strict=True)]
+        self.controller_options = dict(corners=((1., 1.),) if nominal else legacy.CORNERS,
+            errors=(0.,) if nominal else errors, independent=independent, margin=margin,
+            envelope=envelope, dense=dense)
+        self.by_speed = {}
+        self.controllers = self.controllers_at(1.)
         self.envelope = envelope
+        self.dense = dense
+
+    def controllers_at(self, speed):
+        if speed not in self.by_speed:
+            self.by_speed[speed] = [None if c is None else Controller(
+                c, s, self.user, self.design, speed=speed, **self.controller_options)
+                for s, c in zip(self.segments, self.curves, strict=True)]
+        return self.by_speed[speed]
 
     def run(self, trip, mode='D', *, strategy='projection', lookahead=False,
             diagnostic=False, optimistic=False, record=False, synthetic_controls=False, fixed=None,
@@ -115,6 +124,9 @@ class RouteModel:
         if mode not in ('N', 'P', 'C', 'D'):
             raise ValueError('invalid device mode')
         active = mode in ('C', 'D')
+        if trip.speed != 1. and (fixed is not None or preferred is not None):
+            raise ValueError('precomputed commands are scoped to the 1 m/s reference run')
+        controls = self.controllers_at(trip.speed) if active and not optimistic else self.controllers
         if relax_joint and (not diagnostic or lookahead):
             raise ValueError('joint relaxation is a physical diagnostic without operational lookahead')
         person = config['users'][self.user]
@@ -129,6 +141,9 @@ class RouteModel:
         time = distance = ascent = net_human = positive = negative = used = 0.
         phase_excess = phase_nominal = overload = overload_integral = phase_exposure = known_minutes = 0.
         peak = proposed = dead_severity = minimum = None
+        positive_excess_max = max_executed_power = max_executed_battery = 0.
+        physical_excess_minutes = 0.
+        planned_peak_power = planned_peak_battery = 0.
         total = sum(s['length_m'] for s in self.segments) * trip.repeats
         trajectory = []
         battery_options = dict(eta=trip.eta, braking=trip.braking, idle=idle)
@@ -138,12 +153,17 @@ class RouteModel:
                         task_identity=(self.user, self.route, trip.speed, trip.walk, trip.pause,
                                        trip.deadline, trip.repeats, trip.stair_cost),
                         route_distance_m=total, minutes=time, fatigue=fatigue, remaining_Wh=charge,
-                        human_Wh=net_human+resting_W*time/60, positive_Wh=positive,
+                        human_Wh=net_human+resting_W*time/60, human_net_Wh=net_human, positive_Wh=positive,
                         negative_Wh=negative, used_Wh=used, energy_balance_Wh=initial-charge-used,
                         peak_Nm=peak, proposed_peak_Nm=proposed, dead_load_severity=dead_severity,
                         gait_loss_Wh=phase_excess, gait_nominal_Wh=phase_nominal,
                         overload_minutes=overload, overload_excess_Nm_min=overload_integral,
                         overload_phase_minutes=phase_exposure,
+                        executed_max_positive_W=max_executed_power,
+                        executed_max_battery_W=max_executed_battery,
+                        executed_positive_cap_excess_W=positive_excess_max,
+                        executed_physical_excess_minutes=physical_excess_minutes,
+                        plan_worst_positive_W=planned_peak_power, plan_worst_battery_W=planned_peak_battery,
                         known_exposure_minutes=known_minutes, minimum_budget_Wh=minimum,
                         trajectory=trajectory)
 
@@ -161,7 +181,7 @@ class RouteModel:
         suffix = np.zeros(len(intervals) + 1)
         if active and lookahead:
             watts = []
-            for control in self.controllers:
+            for control in controls:
                 status, amp = ('unsupported', None) if control is None else control.optimize(
                     'min_battery', **battery_options)
                 watts.append(control.battery(amp, **battery_options) if amp is not None else np.nan)
@@ -175,15 +195,24 @@ class RouteModel:
                 return output('conservative_budget')
         for i, (index, segment, resting, duration) in enumerate(intervals):
             j = index % len(self.segments)
-            curves, control = self.curves[j], self.controllers[j]
+            curves, control = self.curves[j], controls[j]
             slope = segment['slope_deg']
             base = activity(body, payload + device, slope, trip.speed, segment['step_height_m'], trip.stair_cost)
             plus = minus = nom_plus = nom_minus = 0.
+            actual_cap = None
+            allowance = None
+            dense_peak = None
+            max_grid_plus = 0.
+            plan_positive = plan_battery = 0.
+            physical = True
             current_peak = None
             amp = np.zeros(3)
             if not resting:
                 if optimistic:
-                    plus = self.design.cap_factor * body
+                    # An upper bound grants ideal conversion of the rated and
+                    # gravitational cap and does not assume a biological curve.
+                    plus = max(0., min(self.design.cap_factor*body,
+                                       legacy.gravity_power(body, payload+device, slope, trip.speed)))
                     nom_plus = plus
                 elif active or not synthetic_controls:
                     if curves is None:
@@ -208,13 +237,27 @@ class RouteModel:
                                              relax_joint=relax_joint, **battery_options))
                         if amp is None:
                             return output(status, index+1)
+                        if self.dense:
+                            plan_positive = control.bounded_positive(amp)
+                            plan_battery = control.battery(amp,**battery_options)
+                            if (plan_positive>control.problem.pcap+legacy.TOL or plan_battery>allowance+legacy.TOL
+                                    or (not relax_joint and (control.lower is None or
+                                        np.any(amp<control.lower-legacy.TOL) or np.any(amp>control.upper+legacy.TOL)))):
+                                return output('solver_unknown', index+1)
                         if j not in exposure_cache:
                             wav = basis(curves, segment['terrain'], self.design, trip.phase)
                             cp, cm = legacy.coefficients(wav, curves[:, 1])
                             actual_cap = legacy.positive_cap(demand, curves[:, 1], body, payload+device,
-                                                            slope, self.design.cap_factor)
-                            exposure_cache[j] = wav, cp, cm, actual_cap, requirements(wav[None], curves[:, 1])
-                        wav, cp, cm, actual_cap, loads = exposure_cache[j]
+                                                            slope, self.design.cap_factor, speed=trip.speed)
+                            refined = []
+                            if self.dense:
+                                phases = np.asarray(self.design.phases)+trip.phase
+                                raw = raw_basis(curves, segment['terrain'], self.design)
+                                for nodes in PHASE_GRIDS[1:]:
+                                    b, p, n, w = realized_phase(curves, raw, phases, nodes)
+                                    refined.append((b, p, n, sample_grid(demand, nodes), requirements(b[None], w)))
+                            exposure_cache[j] = wav, cp, cm, actual_cap, requirements(wav[None], curves[:, 1]), refined
+                        wav, cp, cm, actual_cap, loads, refined = exposure_cache[j]
                         plus, minus = float(cp@amp), float(cm@amp)
                         nom_plus, nom_minus = float(control.nominal_cp@amp), float(control.nominal_cm@amp)
                         req = loads * amp
@@ -222,14 +265,34 @@ class RouteModel:
                                     and minus <= self.envelope.negative_budget_W + legacy.TOL
                                     and np.all(req <= control.limits[:, None] + legacy.TOL)
                                     and np.all(abs(wav * amp[:, None]).max(axis=1) <= self.design.caps + legacy.TOL))
+                        max_grid_plus = plus
+                        max_grid_battery = trip.idle+plus/trip.eta+trip.braking*minus
+                        for refined_b, refined_p, refined_n, refined_d, refined_loads in refined:
+                            grid_plus, grid_minus = float(refined_p@amp), float(refined_n@amp)
+                            max_grid_plus = max(max_grid_plus, grid_plus)
+                            max_grid_battery = max(max_grid_battery, trip.idle+grid_plus/trip.eta+trip.braking*grid_minus)
+                            refined_residual = abs(refined_d-refined_b*amp[:, None])
+                            grid_peak = float(np.max(refined_residual))
+                            dense_peak = grid_peak if dense_peak is None else max(dense_peak, grid_peak)
+                            physical &= (grid_plus <= actual_cap + legacy.TOL
+                                         and grid_minus <= self.envelope.negative_budget_W + legacy.TOL
+                                         and np.all(refined_loads*amp <= control.limits[:, None]+legacy.TOL)
+                                         and np.all(abs(refined_b*amp[:, None]).max(axis=1)
+                                                    <= self.design.caps+legacy.TOL))
+                        if self.dense:
+                            physical &= max_grid_battery <= allowance+legacy.TOL
                     else:
                         wav = np.zeros_like(demand)
                         physical = True
                     residual = abs(demand - wav * amp[:, None])
                     current_peak = float(residual.max())
-                    proposed = current_peak if proposed is None else max(proposed, current_peak)
-                    if not diagnostic and (not physical or current_peak > legacy.LIMIT + legacy.TOL):
+                    proposal_peak = max(current_peak, dense_peak) if dense_peak is not None else current_peak
+                    proposed = proposal_peak if proposed is None else max(proposed, proposal_peak)
+                    if not diagnostic and (not physical or proposal_peak > legacy.LIMIT + legacy.TOL):
                         return output('exposure_stress_rejected', index+1)
+                    if active and refined:
+                        residual = refined_residual
+                        current_peak = proposal_peak
             power = 0. if optimistic else idle + plus/trip.eta + trip.braking*minus
             relief = trip.beta * plus - minus
             if resting:
@@ -266,6 +329,15 @@ class RouteModel:
                         overload_integral += (current_peak-legacy.LIMIT)*dt
                         phase_exposure += dt*np.mean(np.any(residual > legacy.LIMIT + legacy.TOL, axis=0))
             charge -= power*dt/60
+            if dt > 0 and active and not optimistic:
+                max_executed_battery = max(max_executed_battery, power)
+                if not resting:
+                    planned_peak_power = max(planned_peak_power,plan_positive)
+                    planned_peak_battery = max(planned_peak_battery,plan_battery)
+                    max_executed_power = max(max_executed_power, max_grid_plus)
+                    positive_excess_max = max(positive_excess_max, max_grid_plus-actual_cap)
+                    if not physical:
+                        physical_excess_minutes += dt
             used += power*dt/60
             positive += plus*dt/60
             negative += minus*dt/60
@@ -274,7 +346,11 @@ class RouteModel:
                 trajectory.append(dict(minutes=time, distance_m=distance, ascent_m=ascent,
                     remaining_Wh=charge, fatigue=fatigue, human_Wh=net_human+resting_W*time/60,
                     peak_Nm=current_peak, command_hip_Nm=amp[0], command_knee_Nm=amp[1],
-                    command_ankle_Nm=amp[2], battery_W=power, resting=resting, segment=index+1))
+                    command_ankle_Nm=amp[2], battery_W=power, interval_minutes=dt,
+                    realized_positive_W=plus, realized_negative_W=minus, realized_positive_cap_W=actual_cap,
+                    realized_dense_peak_Nm=dense_peak,
+                    battery_allowance_W=allowance if allowance is not None and np.isfinite(allowance) else None,
+                    resting=resting, segment=index+1))
             hits = []
             if fatigue_stop <= dt+EPS:
                 hits.append('fatigue')

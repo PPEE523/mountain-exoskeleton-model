@@ -1,0 +1,4 @@
+user,route,policy,policy_id,phase_rms,diagnostic,reserve,tolerance_factor,J_peak,J_time,J_phase_fraction
+T,S1,robust_min_battery,,0.085,True,0.0,0.5,J,G,G
+T,S1,robust_min_battery,,0.085,True,0.0,1.0,J,G,G
+T,S1,robust_min_battery,,0.085,True,0.0,2.0,J,G,G

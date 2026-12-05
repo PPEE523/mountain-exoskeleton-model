@@ -1,0 +1,7 @@
+{'file': 'M01_segment_diagnostics.csv', 'rows': 69192, 'max_abs_numeric_delta': 0.0, 'exact_numeric': True, 'status': 'pass'}
+{'file': 'M01_critical_thresholds.csv', 'rows': 7068, 'max_abs_numeric_delta': 0.0, 'exact_numeric': True, 'status': 'pass'}
+{'file': 'M01_mass_sensitivity.csv', 'rows': 24800, 'max_abs_numeric_delta': 0.0, 'exact_numeric': True, 'status': 'pass'}
+{'file': 'M01_route_status.csv', 'rows': 576, 'max_abs_numeric_delta': 0.0, 'exact_numeric': True, 'status': 'pass'}
+{'file': 'M01_E07_regression.csv', 'rows': 12, 'max_abs_numeric_delta': 0.0, 'exact_numeric': True, 'status': 'pass'}
+{'file': 'M01_reference_waveforms.csv', 'rows': 8400, 'max_abs_numeric_delta': 0.0, 'exact_numeric': True, 'status': 'pass'}
+M02 238 cases, event match; maximum absolute numeric delta 0.0

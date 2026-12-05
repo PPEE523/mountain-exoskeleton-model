@@ -1,0 +1,14 @@
+{
+  "status": "conditional_confirmation",
+  "candidate": "157",
+  "policy_id": "841078283dcf0ddad93599abaea384d3e97a04ef8275dc84126edbe9db3bf247",
+  "user": "T",
+  "route": "S1",
+  "independent_arrivals": 32,
+  "corner_arrivals": 144,
+  "audited_rows": 34194,
+  "executed_commands": 11398,
+  "max_independent_positive_W": 25.999999,
+  "max_residual_Nm": 120.0,
+  "maximum_allowance_excess_W": 3.552713678800501e-15
+}

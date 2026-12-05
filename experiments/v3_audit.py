@@ -84,4 +84,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    from experiments.v3_rc2 import confirm
+    confirm()

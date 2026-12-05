@@ -22,7 +22,8 @@ from experiments.v3_trip import RouteModel, Trip
 from gait_coupling import GaitReference
 from model import config
 
-OUT = Path(os.environ.get('MOUNTAIN_V3_OUTPUT', ROOT / 'results/final_v3')).resolve()
+RC2_OUT = ROOT / 'results/final_v3_rc2'
+OUT = Path(os.environ.get('MOUNTAIN_V3_OUTPUT', RC2_OUT)).resolve()
 BASE = 'ca350541d475bad4142a9d6878d0247fad0de1d7'
 SPEC = 'aeda7555df20f635a2f3da32133b3aa5f4ea093a'
 LOADS = (*legacy.CORNERS, (1., 1.))
@@ -31,7 +32,14 @@ REPRESENTATIVES = [(user, legacy.Design(layout, 1., 1.2, ankle, 'signed'))
                    if (user == 'T' and ankle == 30.) or (user == 'R' and ankle != 30.)]
 
 
+def validate_output():
+    results = ROOT/'results'
+    if OUT == results or (results in OUT.parents and OUT != RC2_OUT and RC2_OUT not in OUT.parents):
+        raise ValueError('use the rc2 output directory or a scratch path outside the frozen results tree')
+
+
 def table(name, rows):
+    validate_output()
     rows = list(rows)
     keys = list(dict.fromkeys(key for row in rows for key in row))
     dst = OUT / (name + '.csv')
@@ -45,6 +53,7 @@ def table(name, rows):
 
 
 def report(name, data):
+    validate_output()
     dst = OUT / (name + '.json')
     temporary = dst.with_suffix('.tmp')
     temporary.write_text(json.dumps(data, indent=2, allow_nan=False)+'\n', encoding='utf-8')
@@ -169,6 +178,9 @@ def main():
     parser.add_argument('--quick', action='store_true')
     parser.add_argument('--resume', action='store_true', help='reuse matching completed stage receipts')
     args = parser.parse_args()
+    validate_output()
+    if (OUT == RC2_OUT or RC2_OUT in OUT.parents) and args.stage!='baseline':
+        parser.error('use experiments.v3_rc2 to reproduce rc2; use a scratch output for legacy stages')
     reference = GaitReference()
     OUT.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()

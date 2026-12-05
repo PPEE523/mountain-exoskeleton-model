@@ -1,0 +1,21 @@
+{
+  "release": "V3.0-rc2",
+  "rc1_commit": "e1fe19d62feccb74780f986acbe72c717b425ab4",
+  "candidate": "157",
+  "policy_id": "841078283dcf0ddad93599abaea384d3e97a04ef8275dc84126edbe9db3bf247",
+  "layout": "hip_ankle",
+  "complete_policies": 66,
+  "finalist_trials": 12000,
+  "gated_trials": 6000,
+  "maximum_robust_cap_excess_W": -1.0000000010279564e-06,
+  "minimum_robust_joint_margin_Nm": 0.0,
+  "minimum_corner_excess_charge_Wh": 0.0,
+  "numerical_energy_residual_Wh": 5.577760475716786e-13,
+  "positive_Wh_1min_full_charge": 15.686250898760061,
+  "net_metabolic_saving_against_unaided": false,
+  "identified_definition_comparisons": 27,
+  "ranking_changes": 3,
+  "operational_admission": false,
+  "hardware_validation": "unavailable",
+  "min_realized_charge_Wh": 28.54376285514476
+}

@@ -1,0 +1,9 @@
+{
+  "status": "rerun",
+  "trials": 12000,
+  "seed": 20261201,
+  "policy_id": "841078283dcf0ddad93599abaea384d3e97a04ef8275dc84126edbe9db3bf247",
+  "candidate": "157",
+  "phase_draws": "common wrapped Gaussian",
+  "independently_varied_joint_errors": "see finalist_corner_confirmation.csv"
+}

@@ -1,0 +1,16 @@
+metric,unit,rc1,rc2,source,scope
+maximum_independent_positive_power,W,26.010197008713334,25.999999,finalist_dense_phase.csv,First command per segment vs all executed commands in confirmation and sensitivity
+maximum_common_positive_power,W,26.010197008713334,25.999999,finalist_dense_phase.csv,Same declared scopes as independent power
+executed_command_count_audited,count,54,11398,finalist_dense_phase.csv,Three phase quadratures per command
+minimum_robust_residual_margin,N m,0.0,0.0,finalist_dense_phase.csv,Tolerance-level differences round to zero
+maximum_independent_battery_power,W,,52.91821250670067,finalist_dense_phase.csv,Includes electrical sensitivity and idle
+maximum_battery_allowance_excess,W,,3.552713678800501e-15,finalist_dense_phase.csv,Numerical roundoff at the modeled budget constraint
+minimum_corner_surplus_above_reserve,Wh,,0.0,finalist_corner_confirmation.csv,All four corners with two reserve policies
+joint_policy_mean_human_energy,Wh,492.50610000327447,492.40456051544413,joint_vs_sequential.csv,Selection changed from 12 to 72 scenarios per policy
+hierarchical_mean_human_energy,Wh,493.87152211396887,493.74850137813235,joint_vs_sequential.csv,Selection changed from 12 to 72 scenarios per policy
+independent_confirmations_arrived,count,32,32,candidates_confirmation.csv,Same seed and distributions
+gated_finalist_arrivals,count,575,611,finalist_risk_cells.csv,"1,000 shared draws; 0.03 cycle RMS and 15% reserve, G"
+gated_finalist_event_count,count,272,307,finalist_risk_cells.csv,"1,000 shared draws; 0.03 cycle RMS and 15% reserve, G"
+gated_finalist_unknown_count,count,184,247,finalist_risk_cells.csv,"1,000 shared draws; 0.03 cycle RMS and 15% reserve, G"
+gated_finalist_G_identification_low,fraction,0.272,0.307,finalist_risk_cells.csv,Same shared-draw slice
+gated_finalist_G_identification_high,fraction,0.456,0.554,finalist_risk_cells.csv,Same shared-draw slice

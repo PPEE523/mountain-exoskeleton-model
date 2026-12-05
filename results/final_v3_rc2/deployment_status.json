@@ -1,0 +1,23 @@
+{
+  "operational_device_candidates": 0,
+  "decision": "no unconditional procurement or dispatch",
+  "conventional_rescue": "retain existing conventional response",
+  "conditional_rescue_minimum": {
+    "devices": 6,
+    "spare_packs": 0,
+    "chargers": 1,
+    "annual_cost_CNY": 41446.38888888889,
+    "shortage_day_fraction": 0.0,
+    "availability": 0.9888888888888889,
+    "conditional_logistics_pass": true,
+    "operational_approval": false
+  },
+  "cost_source": "configs/experiments_v2.json; assumptions",
+  "unavailable_inputs": [
+    "continuous hardware envelope",
+    "descent safety",
+    "full-service benefit and risk",
+    "observed demand and supplier quotations"
+  ],
+  "fleet_rows": 444
+}

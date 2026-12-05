@@ -48,8 +48,14 @@ def load_demands(curves, body, payload, device, corners):
     return np.array([curves[:, 0]*(body+a*payload+e*device) for a, e in corners])
 
 
-def positive_cap(demand, omega, body, external, slope, cap_factor=.4):
-    gravity = (body+external)*common["g_m_s2"]*sin(radians(slope))
+def gravity_power(body, external, slope, speed=1.):
+    if not np.isfinite(speed) or speed <= 0:
+        raise ValueError("walking speed must be finite and positive")
+    return (body+external)*common["g_m_s2"]*speed*sin(radians(slope))
+
+
+def positive_cap(demand, omega, body, external, slope, cap_factor=.4, *, speed=1.):
+    gravity = gravity_power(body, external, slope, speed)
     biological = float(2*np.maximum(demand*omega, 0.).mean(axis=1).sum())
     return max(0., min(cap_factor*body, gravity, biological))
 

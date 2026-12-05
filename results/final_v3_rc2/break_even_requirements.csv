@@ -1,0 +1,13 @@
+user,route,variable,lower,upper,saving_at_lower_Wh,saving_at_upper_Wh,necessary_break_even
+T,S1,hardware_kg,0.0,8.0,10.909687925385697,-46.0459658191171,1.6115382886634733
+T,S1,cap_W_per_kg,0.0,1.5,-44.02502733976485,96.13315818419306,0.3759391523101294
+T,S2,hardware_kg,0.0,8.0,,,
+T,S2,cap_W_per_kg,0.0,1.5,,,
+T,S3,hardware_kg,0.0,8.0,,,
+T,S3,cap_W_per_kg,0.0,1.5,,,
+R,S1,hardware_kg,0.0,8.0,11.168983054810155,,
+R,S1,cap_W_per_kg,0.0,1.5,,126.76847915791234,
+R,S2,hardware_kg,0.0,8.0,,,
+R,S2,cap_W_per_kg,0.0,1.5,,,
+R,S3,hardware_kg,0.0,8.0,,,
+R,S3,cap_W_per_kg,0.0,1.5,,,

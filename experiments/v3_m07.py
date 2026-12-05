@@ -48,19 +48,26 @@ def run():
                     for scope, hours, wh in tourist_cases]
     service_rows.append(dict(scope='external_base', role='R', duration_h=2., charge_Wh=25.,
                              additional_scope='complete hypothetical response', admissible=False))
-    confirmation = OUT/'candidates_confirmation.csv'
-    if confirmation.exists():
+    confirmation = OUT/'finalist_control_convergence.csv'
+    decisions = OUT/'joint_vs_sequential.csv'
+    if confirmation.exists() and decisions.exists():
         import csv
+        with decisions.open(encoding='utf-8') as stream:
+            key = next((r['joint_policy_id'] for r in csv.DictReader(stream) if
+                        r['user']=='T' and r['route']=='S1' and r.get('joint_policy_id')), None)
         with confirmation.open(encoding='utf-8') as stream:
             records = list(csv.DictReader(stream))
-        candidate = next((r for r in records if r.get('user') == 'T' and r['event'] == 'arrival'), None)
+        candidate = next((r for r in records if key and r.get('policy_id')==key
+                          and 'arrival' in r['event'].split('+')
+                          and float(r['soc'])==1. and float(r['step_min'])==1.), None)
         if candidate:
             additional_hours, additional_Wh = 2.08, 34.
             tourist_cases.append(('ascent_extension', float(candidate['minutes'])/60+additional_hours,
                                   float(candidate['used_Wh'])+additional_Wh))
             scope, duration, charge = tourist_cases[-1]
             service_rows.append(dict(scope=scope, role='T', duration_h=duration, charge_Wh=charge,
-                ascent_case=candidate['candidate'], ascent_draw=candidate['draw'], additional_hours=additional_hours,
+                ascent_case=candidate['candidate'], ascent_policy_id=key,
+                ascent_draw=candidate['draw'], additional_hours=additional_hours,
                 additional_Wh=additional_Wh, additional_scope='assumed descent, rest and handover; unknown safety and benefit',
                 admissible=False))
     table('service_inputs', service_rows)

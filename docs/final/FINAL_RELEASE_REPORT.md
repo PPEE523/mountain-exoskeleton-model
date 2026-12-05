@@ -1,28 +1,42 @@
-# V3.0-rc1 release candidate
+# V3.0-rc2 technical acceptance
 
-The candidate targets `work/final-v3.0` for review against `main`. The calculation baseline is `ca350541d475bad4142a9d6878d0247fad0de1d7`. The taskbook is from `aeda7555df20f635a2f3da32133b3aa5f4ea093a`. Resolve the delivery commit with `git rev-parse HEAD` on the reviewed checkout. Academic acceptance and publication are separate team decisions.
+This release updates `work/final-v3.0` and [PR #2](https://github.com/PPEE523/mountain-exoskeleton-model/pull/2) from rc1 commit `e1fe19d62feccb74780f986acbe72c717b425ab4`. The existing paper draft and frozen experiments remain archived at that commit and in the checkout. Review the results and English figure index before carrying numbers into the manuscript.
 
-## Reproduction
+## F01. Safety and mathematical consistency
 
-1. Install the numerical versions from `requirements-final-v3.txt` using Python 3.12.4.
-2. Run `python -m unittest discover -s tests -v` and `python reproduce.py --check`.
-3. Run `python experiments/final_v3.py --stage all`. Use `--resume` to reuse a receipt with the same source hash, phase input hash and quick/full setting. Set `MOUNTAIN_V3_OUTPUT` to isolate a quick or smoke run.
-4. Run `python experiments/v3_finalist_risk.py`, `python experiments/v3_audit.py` and `python experiments/v3_report.py`.
-5. Run `python experiments/v3_paper_pdf.py` with ReportLab, Pillow and pypdf. The report occupies nine counted pages plus a separate AI Tool Usage Statement. Review figure labels and submission formatting before submission.
-6. Use `python experiments/v3_legacy.py STAGE` with the historical configs. The historical risk run used `risk --workers 6`. The processed Camargo release is required for the E04 participant calculations. Its SHA256 is recorded in `results/biomechanics/release_assets.json`. Source data and processing instructions are in `data/biomechanics/README.txt`.
+| Quantity | rc1 | rc2 |
+| --- | ---: | ---: |
+| Highest shared positive mechanical power over independent phase error (W) | 26.010197009 | 25.999999 |
+| Highest shared positive mechanical power over common phase error (W) | 26.010197009 | 25.999999 |
+| Audited walking commands | 54 first commands by segment and run | 11,398 held commands |
+| Sampled gait and command audit rows | 162 | 34,194 |
+| Minimum robust joint margin (N m) | 0.0 | 0.0 |
+| Maximum independent battery power envelope (W) | unavailable | 52.918213 |
+| Maximum excess over the interval battery allowance (W) | unavailable | 3.55e-15 |
 
-The risk trial tables may be distributed as UTF-8 CSV compressed with gzip. Each final row identifies the route, policy, phase scenario and common draw ID. Blank event/severity fields indicate unknown. Stop counts, admissions, identification bounds and known-only Wilson intervals are tabulated separately.
+The 26 W positive mechanical cap and 120 N m per-side criterion are fixed. The 1e-6 W numerical guard absorbs solver tolerance. Shared battery power includes one idle term and uses the same realized phase for positive and negative power at each joint. The four corner tests include finite-reserve cases that finish at the charge floor. Rated caps also remain unchanged for the rescue population. V3 now uses actual speed in (M + X)g v sin(theta) while retaining the 1 m/s default. Breakpoint constraints cover continuous phase-error values for the sampled gait quadratures. The refined gait grids remain finite audits of the modeled waveform. [Comparison and audit](../../results/final_v3_rc2/rectification_comparison.csv) · [Mathematical scope](FINAL_THEORY.md)
 
-## Results and acceptance
+## F02. Risk reporting
 
-- M04 reproduced all 144 M03 dynamic reference records and executed 2,520 held-command corner/stress scenarios. The 44,640 rows of static screening are feasibility records. Full-signed templates require a measured bidirectional, continuous-duty torque–speed and brake envelope. Dense phase grids are interpolation audits.
-- M05 screened 6,552 design/route records and evaluated 100 strategies on the common refined set. Candidate 157 reached the tourist S1 completion and was confirmed in 32 independent cases. Mean joint versus hierarchical energies were 492.51 and 493.87 Wh on shared selection cases. See the matched confirmation table for the unaided/passive differences and the repeated-ascent table for physical versus operational stops.
-- M06 executed 144,000 policy–scenario trials, of which 72,758 advanced along the modeled course. The historical integrated risk rerun executed another 72,000. Read the repeatable stage receipts for actual runtime. Rescue's infeasible reference can return an early refusal with no modeled exposure. Unknown risk remains unidentified. The release includes a separate finalist risk table for the selected energy-budget control.
-- M07 finds zero operationally admitted devices under the current evidence. The annual-cost and throughput results assume prescribed service durations, energy, demand and staffing. The lowest-cost example for the external independent rescue service is six devices, zero spare packs and one port, about 41,446 CNY annually. These are conditional capacity figures. Keep conventional rescue and the zero-purchase baseline.
-- M08 collects the English methods and results, source references, experiment and claim indexes, eight figure groups in PNG/PDF/SVG, the rendered draft, test logs and the SHA256 manifest.
+The fixed-reference analysis re-scored 144,000 original trials. The corrected finalist ran 12,000 trials, 6,000 with offline gating. Each severity and occurrence measure has a stated unit and denominator. J's expected loss includes peak, time-average peak, exposure fraction and phase exposure in minutes. In three identified tolerance rows from one fixed-reference diagnostic, the dominant risk changes from J to G when J uses time-average excess or exposure fraction instead of peak excess.
 
-The complete checkout passed 88 tests with zero skips after recovering the original Camargo metadata and small AB06 trial inputs. Seven frozen result tables reproduced, 64 selected M02 dynamics had zero observed difference, and all 144 selected M03 records reproduced. The historical raw arithmetic check used three AB06 ramp trials and made 18 axis/side checks. See the stored logs and independent baseline receipt for commands, counts and timing.
+At finalist RMS 0.03 cycles with 15% reserve and gating, arrivals changed from 575 to 611 of 1,000. G events changed from 272 to 307 and G unknowns from 184 to 247. The G identification interval changed from [27.2%, 45.6%] to [30.7%, 55.4%] after the control and denominator corrections. E and J each have zero observed events and 133 unknown outcomes in the corrected slice. An offline safety refusal, partial exposure and executed overload use separate fields. [Finalist evidence](../../results/final_v3_rc2/finalist_risk_cells.csv) · [Ordering changes](../../results/final_v3_rc2/ranking_changes.csv)
 
-## Unresolved evidence and research scope
+## F03. Selection and independent confirmation
 
-Group gait, finite sampled phase and scenario load transfer support conditional conclusions. The 21.779° S3 ramp, full-cycle speed dependence, continuous field hardware, descent, actual operating costs, and population injury evidence remain unresolved. The design search uses a finite static screen and a declared reduced dynamic shortlist. The historic average-power maximum-ascent comparison has different hardware assumptions. Offline stress refusal uses the realized simulation case after the command is selected. It does not establish an implementable real-time detection system. The selected risk controller and fixed-reference risk policies have separate records. No feasible rescue candidate is certified under the robust V3 grid. Academic review remains pending.
+Joint and hierarchical calculations compare the same 100-policy shortlist and 72 stress scenarios per policy. Sixty-six policies completed all cases. The new joint and hierarchical mean gross energy values are 492.405 and 493.749 Wh. The rc1 values were 492.506 and 493.872 Wh on its 12-case selection set. The comparison across releases includes the scenario expansion.
+
+Candidate 157 remains the joint selection. Its exact policy ID is `841078283dcf0ddad93599abaea384d3e97a04ef8275dc84126edbe9db3bf247`. It uses nominal relief and reserve lookahead. The declared tie-break preferred two installed joints over three among policies tied on energy, mass and battery use. The independent confirmation completed 32/32 tasks and the corner confirmation completed 144/144 tasks. Matched human energy remained above unaided walking. Operations use the selected ID and its full-charge 1 min convergence trip for the conditional service extension. No device meets the operational admission criteria. [Selection](../../results/final_v3_rc2/joint_vs_sequential.csv) · [Independent confirmation](../../results/final_v3_rc2/candidates_confirmation.csv) · [Operations](../../results/final_v3_rc2/deployment_status.json)
+
+## F04. Paper materials
+
+Fourteen English figure groups include PNG at 300 dpi, PDF and SVG. The figure index includes captions, scoped use and exact data paths. The claim and parameter registries link assumptions, evidence and unresolved quantities. The results distinguish synthetic metabolic scenarios, matched trips, phase-resolved stops, optimistic bounds, reference diagnostics and conditional operational projections. [Paper handoff](README_DELIVERY.md) · [Figure index](../../results/final_v3_rc2/figure_index.csv)
+
+## F05. Technical verification
+
+- Full on-host unit suite passed 95 tests with zero skips. The run used Windows and the original AB06 test inputs. [Unit tests](../../results/final_v3_rc2/logs/unit_tests.txt)
+- Seven frozen baseline tables reproduced. Six M01 tables and all 238 M02 directed runs had zero observed numerical change. All 144 M03 dynamic reference records passed. [Historical check](../../results/final_v3_rc2/logs/historical_reproduction.txt) · [M01/M02](../../results/final_v3_rc2/logs/m01_m02_replay.txt) · [M03](../../results/final_v3_rc2/logs/m03_replay.txt)
+- The largest absolute representative battery energy-balance residual was 5.58e-13 Wh. At low charge, halving the hold from 0.5 to 0.25 min changed gross human energy by 0.0564 Wh. Tested step sizes preserve completion. [Convergence](../../results/final_v3_rc2/finalist_control_convergence.csv) · [Numerical status](../../results/final_v3_rc2/final_status.json)
+- The frozen core equations, input datasets, historical result and figure trees, and rc1 draft artifacts were checked against the base commit. [Integrity log](../../results/final_v3_rc2/logs/frozen_integrity.txt) · [SHA256 manifest](../../results/final_v3_rc2/SHA256SUMS.txt) · [Reproduction](../../results/final_v3_rc2/README.md)
+
+Technical acceptance is conditional on the represented model and reference data. Continuous hardware duty, continuous gait-phase power, group-to-individual load transfer, full-cycle speed effects, the S3 21.779° ramp, descent, field risk and complete-service demand still require evidence. The final design uses a finite shortlist and reaches zero worst-case modeled torque margin. The offline exposure gate is a simulated diagnostic. Its outputs give no real-time detector performance estimate or field hardware qualification.

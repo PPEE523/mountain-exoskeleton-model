@@ -1,0 +1,5 @@
+{
+  "derived_trials": 144000,
+  "policy_cells": 144,
+  "evidence": "unchanged rc1 reference policies at 1 m/s; raw records recomputed"
+}
