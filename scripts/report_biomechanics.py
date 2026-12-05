@@ -13,8 +13,11 @@ RESULTS = ROOT / "results/biomechanics"
 def main():
     processing = json.loads((RESULTS / "processing_report.json").read_text(encoding="utf-8"))
     audit = json.loads((RESULTS / "audit_report.json").read_text(encoding="utf-8"))
-    with (RESULTS / "validation_loso.csv").open(encoding="utf-8", newline="") as f:
-        validation = list(csv.DictReader(f))
+    validation = []
+    holdout = RESULTS / "validation_loso.csv"
+    if holdout.is_file():
+        with holdout.open(encoding="utf-8", newline="") as f:
+            validation = list(csv.DictReader(f))
     with (RESULTS / "route_data_coverage.csv").open(encoding="utf-8", newline="") as f:
         coverage = list(csv.DictReader(f))
     modes = Counter(row["practical_mapping"] for row in coverage)
@@ -39,6 +42,8 @@ def main():
         if rows:
             rmse = [float(r["rmse_Nm_kg"]) for r in rows]
             lines.append(f"  {name}：{len(rows)} 个受试者-条件-关节验证记录，RMSE 中位数 {np.median(rmse):.4f}。")
+    if not validation:
+        lines.append("  当前数据范围没有可计算的留一受试者比较。")
     lines += ["该检验不等于负重、疲劳或穿戴外骨骼条件下的验证。", "",
         "对现有三条路线的几何对应："]
     labels = {"measured_condition": "对应实测条件", "interpolation_supported": "位于可插值范围",
