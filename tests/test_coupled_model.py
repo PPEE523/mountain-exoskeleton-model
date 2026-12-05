@@ -1,8 +1,8 @@
 import unittest
 import numpy as np
-from gait_coupling import GaitReference,assist_basis,power_coefficients,amplitude,safe_interval
-from coupled_model import simulate_coupled
-from model import simulate
+from src.biomechanics import GaitReference,assist_basis,power_coefficients,amplitude,safe_interval
+from src.coupled_model import simulate_coupled
+from src.model import simulate
 
 class CoupledTests(unittest.TestCase):
     @classmethod

@@ -1,9 +1,0 @@
-Camargo official v2, checksum-verified GitHub processed Release biomechanics-data-v1.
-Original trial archive members retrieved with HTTP Range and verified by ZIP CRC32.
-Unique ramp IK trials expected 1361
-Subjects_Part2_AB15-AB24.zip 561 250.9 MB
-Subjects_Part1_AB06-AB14.zip 565 259.3 MB
-Subjects_Part3_AB25-AB30.zip 235 119.3 MB
-Complete matched raw IK coverage: 1361
-Complete matched raw condition coverage: 1361
-Experiment entry point rechecks both sensor SHA-256 values, timestamps and grade against frozen source receipts.

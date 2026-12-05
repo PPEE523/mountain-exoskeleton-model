@@ -6,11 +6,11 @@ import argparse
 import numpy as np
 from scipy.stats import norm, spearmanr
 
-from common import ROOT, SETTINGS, write, save_json, parameters, flatten
-from coupled_model import Drive, simulate_coupled
-from gait_coupling import GaitReference
-from model import config, simulate
-from risk_framework import summarize_risks, trial_risks, risk_sensitivity
+from experiments.common import ROOT, SETTINGS, write, save_json, parameters, flatten
+from src.coupled_model import Drive, simulate_coupled
+from src.biomechanics import GaitReference
+from src.model import config, simulate
+from src.risk_framework import summarize_risks, trial_risks, risk_sensitivity
 
 
 def dynamics():

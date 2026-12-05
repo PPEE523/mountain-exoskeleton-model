@@ -9,12 +9,12 @@ from itertools import product
 from math import ceil
 import numpy as np
 
-from common import ROOT, OUT, SETTINGS, write, save_json
-from coupled_model import simulate_coupled
-from gait_coupling import GaitReference
-from joint_design import Design, search_designs, pareto
-from model import config, common
-from deployment import Service, Pool, Request, Day, Turnover, Cost, assess_fleet, select_fleet
+from experiments.common import ROOT, OUT, SETTINGS, write, save_json
+from src.coupled_model import simulate_coupled
+from src.biomechanics import GaitReference
+from src.joint_design import Design, search_designs, pareto
+from src.model import config, common
+from src.deployment import Service, Pool, Request, Day, Turnover, Cost, assess_fleet, select_fleet
 
 
 def optimization():
@@ -75,7 +75,7 @@ def optimization():
         print("E07", user,route,soc,"6048 certified infeasible",flush=True)
     write("E07_comparison", summaries); write("E07_certificates", certificates)
     historical = []
-    for row in csv.DictReader((ROOT/"results/battery_grid.csv").open()):
+    for row in csv.DictReader((ROOT/"results/baseline/historical/battery_grid.csv").open()):
         if "arrival" not in row["event"].split("+"):
             continue
         record = dict(soc=float(row["start_charge"]),mass=float(row["mass_kg"]),mode=row["mode"],

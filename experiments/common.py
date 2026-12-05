@@ -8,10 +8,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT_REL = "results/experiments-integrated"
+OUT_REL = "_reproduction/integrated"
 OUT = ROOT / OUT_REL
 FIGURES = OUT / "figures"
-SETTINGS = json.loads((ROOT / "configs/experiments_v2.json").read_text(encoding="utf-8"))
+SETTINGS = json.loads((ROOT / "configs/experiments.json").read_text(encoding="utf-8"))
 
 
 def write(name, rows):
@@ -48,7 +48,7 @@ def sha256(path):
 
 @contextmanager
 def parameters(values):
-    from model import common
+    from src.model import common
     previous = {key: common[key] for key in values}
     common.update(values)
     try:

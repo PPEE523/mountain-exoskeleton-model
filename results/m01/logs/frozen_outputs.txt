@@ -1,3 +1,0 @@
-Baseline b7330b00a315dbbfee70c59fd5d626fccf23a294
-git diff --name-status baseline with M01 files excluded
-PASS - no tracked differences outside the M01 additions.

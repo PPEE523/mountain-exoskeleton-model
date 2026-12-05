@@ -4,7 +4,7 @@ import subprocess
 import sys
 import time
 
-from common import ROOT,OUT,save_json
+from experiments.common import ROOT,OUT,save_json
 
 
 def main():
@@ -13,17 +13,17 @@ def main():
     parser.add_argument("--figures-only",action="store_true")
     args=parser.parse_args()
     if args.workers<1:parser.error("workers must be positive")
-    commands=[("figures",["experiments/figures.py"])]
+    commands=[("figures",["-m","experiments.baseline_figures"])]
     if not args.figures_only:
         commands=[("unit_tests",["-m","unittest","discover","-s","tests","-v"]),
-            ("historical_reproduction",["reproduce.py","--check"]),
-            ("foundation",["experiments/foundation.py"]),
-            ("dynamics",["experiments/simulation.py","dynamics"]),
-            ("risk",["experiments/simulation.py","risk","--workers",str(args.workers)]),
-            ("priority",["experiments/simulation.py","priority"]),
-            ("optimization",["experiments/decisions.py","optimization"]),
-            ("deployment",["experiments/decisions.py","deployment"]),
-            ("robustness",["experiments/robustness.py"])]+commands+[("audit",["experiments/audit.py"])]
+            ("historical_reproduction",["-m","experiments.historical_tables","--check"]),
+            ("foundation",["-m","experiments.foundation"]),
+            ("dynamics",["-m","experiments.simulation","dynamics"]),
+            ("risk",["-m","experiments.simulation","risk","--workers",str(args.workers)]),
+            ("priority",["-m","experiments.simulation","priority"]),
+            ("optimization",["-m","experiments.decisions","optimization"]),
+            ("deployment",["-m","experiments.decisions","deployment"]),
+            ("robustness",["-m","experiments.robustness"])]+commands+[("audit",["-m","experiments.audit"])]
     (OUT/"logs").mkdir(parents=True,exist_ok=True)
     runs=[]
     for name,arguments in commands:

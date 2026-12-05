@@ -1,7 +1,0 @@
-question,claim,file,selector
-Q1,Matched human energy,candidates_confirmation.csv,candidate=selected; completed N and P
-Q2,Ascent and first stop,sustainable_ascent.csv,"scope, task, mode, repeats"
-Q3,Occurrence and unknown bounds,risk_cells.csv,"user,route,RMS,reserve,diagnostic,policy"
-Q3,Selected policy occurrence bounds,finalist_risk_cells.csv,"candidate,RMS,reserve,diagnostic"
-Q4,Joint and hierarchical control,joint_vs_sequential.csv,user=T; route=S1
-Q4,Conditional deployment,conditional_fleet.csv,"scope,demand,devices,packs,chargers"

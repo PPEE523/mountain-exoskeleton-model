@@ -6,11 +6,11 @@ from itertools import product
 from math import radians, sin, tan
 import numpy as np
 
-from common import ROOT, OUT, SETTINGS, write, save_json
+from experiments.common import ROOT, OUT, SETTINGS, write, save_json
 import gait_coupling as gait
-from gait_coupling import GaitReference, JOINTS, assist_basis, power_coefficients, safe_interval
-from coupled_model import Drive, simulate_coupled
-from model import config, common
+from src.biomechanics import GaitReference, JOINTS, assist_basis, power_coefficients, safe_interval
+from src.coupled_model import Drive, simulate_coupled
+from src.model import config, common
 
 
 @contextmanager

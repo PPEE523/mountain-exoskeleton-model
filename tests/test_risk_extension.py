@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
-from risk_reference import PeakReference
-from risk_analysis import risk_run
+from src.risk_reference import PeakReference
+from src.risk_analysis import risk_run
 
 class RiskExtensionTests(unittest.TestCase):
     @classmethod

@@ -110,7 +110,7 @@ def main():
     source_conditions = {
         "ramp": sorted(set(float(r["condition_value"]) for r in group_rows if r["activity"] == "rampascent")),
         "stairs": sorted(set(float(r["condition_value"]) for r in group_rows if r["activity"] == "stairascent"))}
-    config = json.loads((ROOT / "exoskeleton_scenarios.json").read_text())
+    config = json.loads((ROOT / "configs/scenarios.json").read_text())
     coverage = []
     for route, value in config["routes"].items():
         for idx, seg in enumerate(value["segments"], start=1):

@@ -4,11 +4,11 @@ from unittest.mock import patch
 
 import numpy as np
 
-from coupled_model import Drive, simulate_coupled
-from deployment import Cost, Day, Pool, Request, Service, Turnover, assess_fleet, run_day, select_fleet
-from joint_design import Design, search_designs
-from model import config
-from risk_framework import operation_score, risk_sensitivity, summarize_risks
+from src.coupled_model import Drive, simulate_coupled
+from src.deployment import Cost, Day, Pool, Request, Service, Turnover, assess_fleet, run_day, select_fleet
+from src.joint_design import Design, search_designs
+from src.model import config
+from src.risk_framework import operation_score, risk_sensitivity, summarize_risks
 
 
 class Reference:

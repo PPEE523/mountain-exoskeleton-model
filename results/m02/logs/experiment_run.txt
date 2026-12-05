@@ -1,5 +1,0 @@
-M02.1 coverage, masking and paired cohorts
-M02.2 speed support and held-out validation
-M02.3 load bounds
-M02.4 targeted dynamic runs
-M02 completed; 6 P0 tables replayed and 238 dynamic cases

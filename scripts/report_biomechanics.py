@@ -57,7 +57,7 @@ def main():
         "GitHub 主分支包含代码、说明、汇总表和图；逐步态数组、完整质量记录及受试者曲线在 Release 数据包中。",
         "下载：https://github.com/PPEE523/mountain-exoskeleton-model/releases/tag/biomechanics-data-v1",
         "在仓库根目录解压 biomechanics-data-v1.tar.gz 即可恢复上述完整处理数据。",
-        "原有七张论文结果表使用 reproduce.py --check 独立核验。", ""]
+        "原有七张论文结果表使用 experiments/historical_tables.py --check 独立核验。", ""]
     target = RESULTS / "数据交付说明.txt"
     target.write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))

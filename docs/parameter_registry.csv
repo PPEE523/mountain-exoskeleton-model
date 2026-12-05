@@ -1,0 +1,34 @@
+parameter,value,unit,source
+body_mass,65/75,kg,problem statement
+payload,2/18,kg,problem statement
+frame_mass,4.5,kg,problem statement
+energy_density,180,Wh/kg,problem statement
+torque_limit,120,N m per side,problem statement
+eta,.55–.70,ratio,problem statement
+braking_cost,0/.1/.3,electrical/mechanical W,exploratory
+cap,.4/.6/.8,W/kg bilateral,model basis and hypothetical upgrades
+alpha_L and alpha_e,.5–1.5,ratio,assumed independent uncertainty
+beta,1.5–2.5,W/W,scenario range
+idle,5/7/10,W,engineering scenario
+initial SOC,.05–1,ratio,Monte Carlo scenario
+fatigue recovery,.02–.1,1/min,scenario
+beta fatigue exponential,1.5,ratio,model assumption
+reserve,0/.15,ratio,dispatch scenario
+phase RMS,.03/.085/.15,cycles,wrapped normal scenario
+fatigue accumulation,.004–.012,1/min,scenario around problem baseline .008
+stair cost,0/.1/.2,ratio,exploratory
+charger,65,W,operating assumption
+finalist battery mass,1.5,kg,policy_registry.csv; hypothetical sizing
+finalist bilateral hardware increment,1.2,kg,policy_registry.csv; hypothetical sizing
+finalist signed waveform amplitude rating,30 hip / 30 ankle,N m per side,scenario design bound; continuous duty envelope unavailable
+finalist bilateral positive mechanical cap,26,W,0.4 W/kg × 65 kg
+gravity power,(M + X) × g × v × sin(theta),W,actual task speed; device and payload counted in X
+quadrature phase grids,100 / 200 / 400,nodes per cycle,src.control.PHASE_GRIDS
+independent joint phase domain,"[-0.05, 0.05] each",cycle,experiments.study declared robust design domain
+LP internal numerical guard,1e-6,W,src.control.POWER_BUFFER_W; rated cap unchanged
+G mismatch event threshold,0.005; factors 0.5 / 1 / 2,fraction of matched modeled gross human energy,experiments.study.evidence
+normalized risk comparison tolerance,0.01; factors 0.5 / 1 / 2,dimensionless,declared sensitivity scale; no clinical calibration
+J executed phase duration,dt times overloaded phase fraction,min,"native 100-node reference, 400-node finalist"
+joint speed calibration,unknown,n/a,results/validation/reference_speed/speed_model_status.json; no whole-cycle correction
+independent confirmation seed,20261205,integer,experiments.study.confirm
+common-error Monte Carlo seed,20261201,integer,experiments.risk_sampling.SEED

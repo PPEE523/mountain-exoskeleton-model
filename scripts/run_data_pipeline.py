@@ -25,7 +25,7 @@ def main():
     run("scripts/preprocess_biomechanics.py")
     run("scripts/analyze_biomechanics.py")
     run("scripts/report_biomechanics.py")
-    run("reproduce.py", "--check")
+    subprocess.run([sys.executable, "-m", "experiments.historical_tables", "--check"], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

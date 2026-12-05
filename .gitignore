@@ -1,6 +1,8 @@
 __pycache__/
-.venv/
 *.pyc
+.venv/
+_reproduction/
+*.tmp
 data/biomechanics/raw/
 data/biomechanics/processed/
 data/biomechanics/metadata/*.tail
@@ -8,4 +10,3 @@ data/biomechanics/metadata/*.index.json
 data/biomechanics/metadata/download_manifest.jsonl
 results/biomechanics/stride_qc.csv
 results/biomechanics/subject_profiles.csv
-results/experiments-integrated/

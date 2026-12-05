@@ -1,9 +1,0 @@
-figure,caption,source
-01_matched_energy,Human energy changes on identical completed tourist tasks. Passive is a physiological counterfactual.,candidates_confirmation.csv
-02_energy_bound,"Negative upper bounds rule out net savings at the fixed speed, rest and 0.4 W/kg cap.",optimistic_benefit_bound.csv
-03_corner_events,Counts use the declared directed test sets. Rescue has more hardware combinations.,m04_corner_dynamic.csv
-04_ascent,Repeated S1 profiles include scheduled rests. The phase-model diagnostic relaxes joint thresholds.,sustainable_ascent.csv; sustainable_trajectories.csv
-05_risk_bounds,"Tourist S1, 0.03 cycle RMS and zero reserve. Endpoints are identification bounds, with no confidence interpretation.",risk_cells.csv
-06_design_frontier,Nondominance applies to the refined finite shortlist and shared selection cases.,final_pareto.csv
-07_fleet_service,Conditional external service scenario with no spare packs and one charger per five devices.,conditional_fleet.csv
-08_fleet_economics,Contribution assumes 80 CNY per rental and an extra 300 CNY per frame-year.,conditional_fleet.csv

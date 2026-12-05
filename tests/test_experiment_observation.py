@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from coupled_model import simulate_coupled
-from model import config
+from src.coupled_model import simulate_coupled
+from src.model import config
 
 
 class FixedReference:

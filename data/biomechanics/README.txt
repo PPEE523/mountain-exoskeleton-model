@@ -9,13 +9,13 @@
 https://github.com/PPEE523/mountain-exoskeleton-model/releases/tag/biomechanics-data-v1
 从该 Release 下载 biomechanics-data-v1.tar.gz 和 .sha256 校验文件，在仓库根目录解压。
 数据包包含 normalized_strides.npz、stride_qc.csv、subject_profiles.csv、汇总表和图。
-包内 bundle_manifest.json 记录各文件 SHA256；GitHub 主分支提供处理代码及小型结果文件。
+包内 bundle_manifest.json 记录各文件 SHA256；正式仓库提供处理代码及小型结果文件。
 下面的下载命令用于从官方原始数据完整重算。
 
 一、获取和复现
 
 在仓库根目录运行：
-  .venv/bin/python -m pip install -r requirements-data.txt
+  .venv/bin/python -m pip install -r requirements.txt
   .venv/bin/python scripts/run_data_pipeline.py --download
 
 该命令完成下载、校验、处理、汇总、交付说明和原论文表复现检查。

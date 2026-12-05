@@ -1,6 +1,0 @@
-study,condition,positive_bilateral_W_kg,positive_SE_W_kg,metabolic_reduction_W_kg,metabolic_SE_W_kg,comparison,source_location,doi,evidence_role,predicted_reduction_W_kg,error_W_kg,relative_error
-Ding2016,ESEP,0.198,0.003,0.35,0.10,powered_vs_unpowered,published page 6 Results and Fig 4/6,10.1186/s12984-016-0196-8,calibration_consistency,0.396,0.04600000000000004,0.13142857142857156
-Ding2016,ESLP,0.219,0.006,0.50,0.05,powered_vs_unpowered,published page 6 Results and Fig 4/6,10.1186/s12984-016-0196-8,calibration_consistency,0.438,-0.062,-0.124
-Ding2016,LSEP,0.185,0.009,0.37,0.08,powered_vs_unpowered,published page 6 Results and Fig 4/6,10.1186/s12984-016-0196-8,calibration_consistency,0.37,0.0,0.0
-Ding2016,LSLP,0.198,0.006,0.42,0.11,powered_vs_unpowered,published page 6 Results and Fig 4/6,10.1186/s12984-016-0196-8,calibration_consistency,0.396,-0.023999999999999966,-0.057142857142857065
-MooneyHerr2016,ankle_external,0.210,0.016,0.54,,powered_vs_powered_off,published pages 6-7 Results; 0.105 per leg multiplied by 2; 3.82 minus 3.28,10.1186/s12984-016-0111-3,external_coefficient_transfer_check,0.42,-0.12000000000000005,-0.2222222222222223

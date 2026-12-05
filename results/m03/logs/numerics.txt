@@ -1,1 +1,0 @@
-Completed 12 convergence and 108 phase-grid checks; exit code 0. Results retained in numerical_convergence.csv and phase_grid_audit.csv.

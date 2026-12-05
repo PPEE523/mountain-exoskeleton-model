@@ -2,10 +2,10 @@ import unittest
 
 import numpy as np
 
-from coupled_model import Drive
-from energy_accounting import (battery_power_from_components, electrical_power, integrate_energy,
+from src.coupled_model import Drive
+from src.energy_accounting import (battery_power_from_components, electrical_power, integrate_energy,
                                metabolic_power, split_mechanical_power)
-from gait_coupling import power_coefficients
+from src.biomechanics import power_coefficients
 
 
 class EnergyAccountingTests(unittest.TestCase):

@@ -10,7 +10,7 @@ import subprocess
 import numpy as np
 import scipy
 
-from common import ROOT,OUT,FIGURES,SETTINGS,read,save_json,sha256
+from experiments.common import ROOT,OUT,FIGURES,SETTINGS,read,save_json,sha256
 
 
 def main():
@@ -101,7 +101,7 @@ def main():
         seed=SETTINGS["seed"],samples_per_condition=SETTINGS["samples"],
         source_sha256={path.relative_to(ROOT).as_posix():sha256(path) for path in sources if path.is_file()},
         input_sha256={path.relative_to(ROOT).as_posix():sha256(path) for path in
-            [ROOT/"exoskeleton_scenarios.json",ROOT/"results/biomechanics/group_profiles.csv",
+            [ROOT/"configs/scenarios.json",ROOT/"results/biomechanics/group_profiles.csv",
              ROOT/"results/biomechanics/participant_peak_summary.csv",ROOT/"results/biomechanics/subject_profiles.csv"] if path.exists()},
         missing_original_inputs=[path.relative_to(ROOT).as_posix() for path in
             [ROOT/"results/biomechanics/subject_profiles.csv"] if not path.exists()],

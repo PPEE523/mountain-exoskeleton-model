@@ -3,11 +3,11 @@ from itertools import product
 import json
 import numpy as np
 
-from common import SETTINGS, read, write, parameters, flatten
-from coupled_model import Drive, simulate_coupled
-from gait_coupling import GaitReference
-from model import config
-from foundation import joint_profile, phase_grid
+from experiments.common import SETTINGS, read, write, parameters, flatten
+from src.coupled_model import Drive, simulate_coupled
+from src.biomechanics import GaitReference
+from src.model import config
+from experiments.foundation import joint_profile, phase_grid
 
 
 def one_factor():
