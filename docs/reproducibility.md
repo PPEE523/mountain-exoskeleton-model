@@ -46,7 +46,7 @@ python -m experiments.reference_experiments --stage screen
 python -m experiments.reference_experiments --stage risk
 ```
 
-These commands execute the earlier scientific comparisons, including 6,552 screen entries and 144,000 simulated records. The original [frozen reference files](../data/reference/fixed_policy/) are retained for the manuscript workflow. Current exports can contain extra command-level diagnostics, and the prior upper-bracket sensitivity used the earlier speed-scaling implementation. Use the archived files when checking the original scope.
+These commands execute the earlier scientific comparisons, including 6,552 screen entries and 144,000 simulated records. The original [frozen reference files](../data/reference/fixed_policy/) are retained for the manuscript workflow. The frozen fixed-policy fields match when projected from the current raw-risk export, which includes additional command diagnostics. The prior upper-bracket sensitivity used the earlier power-bound implementation. Use the archived files when checking the original scope.
 
 ## Paper figures
 
@@ -60,3 +60,11 @@ The seven main groups use six checked extracts plus analytic ramp and joint-capa
 ## External source data
 
 Follow [Data sources](data_sources.md) to download and preprocess the official Camargo data in a separate checkout. This regenerates the tracked biomechanical summaries alongside the external local products. Keeping that checkout separate preserves the frozen evidence checksums used by the manuscript workflow.
+
+To re-evaluate the historical observed-phase speed fit, unpack the processed reference release into an external scratch directory. Preserve its bundled stride QC, normalized stride arrays and manifest. Copy the acquired Camargo ramp inverse-kinematics and condition subtrees under a sibling directory named `raw_ik` within that scratch directory, preserving the subject and session hierarchy. Provide that directory to the reference-speed runner.
+
+```bash
+python -m experiments.reference_speed --cache path/to/reference-cache --subject-profiles path/to/reference-cache/results/biomechanics/subject_profiles.csv
+```
+
+Use a separate checkout for this command because it writes to `results/validation/reference_speed`. Archived provenance receipts retain the paths and revision identifiers used at the time of each experiment.

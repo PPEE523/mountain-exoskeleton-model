@@ -1,6 +1,6 @@
 # 统一能量模型
 
-本页是 V2.0 整合分支的能量口径。它对应 `gait_coupling.py`、`energy_accounting.py` 和 `coupled_model.py`。助力幅值、疲劳与安全可行域仍使用 [V1.0 理论验收](docs/理论建模_V1.0_验收.md) 中的模型框架。历史实验的版本见 [实验交付说明](EXPERIMENTS_V2.txt)。
+本页说明共享助力模型的符号约定和能量口径。实现见 [能量核算](../src/energy_accounting.py)、[耦合模型](../src/coupled_model.py) 和 [步态参考](../src/biomechanics.py)。论文采用的边界条件和状态方程见 [数学模型](mathematical_model.md)。
 
 ## 机械功率按关节拆分
 

@@ -8,7 +8,7 @@ For the selected 25%-charge policy, hold sizes of 1, 0.5 and 0.25 min give gross
 
 ## Reference waveform validation
 
-The leave-one-subject-out comparisons use the observed phase interval. For the ankle at 5.2°, the MAE changes from 0.10640 to 0.10335 N m/kg. At 9.207°, it changes from 0.10189 to 0.11087 N m/kg. Full-cycle speed calibration remains unsupported. S3 includes a 21.779° ramp outside observed coverage, and group mean curves can understate individual peak loads. [Holdout results](../results/validation/reference_speed/speed_model_validation_summary.csv) · [Coverage](../results/paper/final_reference_coverage.csv) · [Joint-feasibility evidence](joint_feasibility.md)
+The leave-one-subject-out comparisons use the observed phase interval. For the ankle at 5.2°, the MAE changes from 0.10640 to 0.10335 N m/kg. At 9.207°, it changes from 0.10189 to 0.11087 N m/kg. Full-cycle speed calibration remains unsupported. S3 includes a 21.779° ramp outside observed coverage, and group mean curves can understate individual peak loads. [Holdout results](../results/validation/reference_speed/speed_model_validation_summary.csv) · [Coverage](../results/validation/reference_speed/coverage_policy_comparison.csv) · [Joint-feasibility evidence](joint_feasibility.md)
 
 ## Risk and deployment scope
 
