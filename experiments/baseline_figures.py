@@ -13,7 +13,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from PIL import Image, ImageOps
 
-from experiments.common import ROOT, FIGURES, OUT_REL, SETTINGS, read, sha256
+from experiments.common import ROOT, OUT, FIGURES, OUT_REL, SETTINGS, read, sha256
 from src.model import config
 
 COLORS = ["#0072B2", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#777777"]
